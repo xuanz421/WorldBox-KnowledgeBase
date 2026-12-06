@@ -4,7 +4,7 @@
 
 **无需安装 WBKB、下载游戏源码、启动服务或配置 MCP。** 将本仓库链接提供给能够访问 GitHub 内容的 AI，即可让它按需读取知识文档，辅助 MOD 开发。
 
-> AI 使用入口：[AI-GUIDE.md](AI-GUIDE.md) · 知识导航：[knowledge-index.md](knowledge-index.md)
+> AI 使用入口：[AI-GUIDE.md](AI-GUIDE.md) · 知识导航：[knowledge-index.md](knowledge-index.md) · [模组审查指南（试点）](REVIEW-GUIDE.md)
 
 ## 给 AI 使用（复制即可）
 
