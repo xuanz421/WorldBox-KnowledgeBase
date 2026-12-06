@@ -6,6 +6,17 @@ aliases:
 
 # ZhuTianShenZuo（诸天神座）
 
+## 0.3.3 版本档案
+
+专题入口 [时间神殿快照、回溯与分支提交](zhutian-shenzuo/time-temple-persistence.md)。
+
+本机包 `Mods/诸天神座（0.3.3）/`，181 个 C# 文件，`mod.json:2-6` 确认版本及 GUID `zhutianshenzuo`。下方 0.2.1 的时间神殿证据保留为历史。
+
+- **实现方向** — 本源与词条机制延续，时间神殿保存世界快照与时间线。新版的 dispatcher 为逐 Actor 子系统提供一个可观察入口。
+- **技术证据** — `BatchActorRuntimeDispatcher.Postfix` 先判断世界、暂停及加载状态，检查每批实际容器和数组长度，为每个 Actor 构造一次 dispatch context。流放优先，并在可改变 Actor 状态的阶段之间复查有效性；年结从五秒节拍入队（`code/Patches/BatchActorRuntimeDispatcher.cs:7-68`，`code/Core/ActorDispatchContext.cs:19-43`）。
+- **技术证据** — `ShiDaiTimeTemple.LoadManifest / RebuildFromSnapshotFolders` 读取失败标记修复，通过每个快照目录中的 metadata 补节点，按时间排序并重接父节点。恢复后的主线顺序来自 metadata，损坏前的原分支结构并未经过本轮验证（`code/Core/ShiDaiTimeTemple.cs:163-211`）。
+- **复用判断** — 适合参考 Actor 批处理的阶段顺序及快照索引重建。Workshop Optime 0.5.0 的可选 `ActorJobFlatten` 跳过同一个原版 batch 方法，并在合并循环里逐 Actor 调原方法。两边对 batch 上下文准备与触发时序的假设需要联测。Mostly Verified。
+
 ## Identity
 
 - Name: 诸天神座 v0.2.1（mod.json:1-8，guid `zhutianshenzuo`，author 星望泡泡）

@@ -6,6 +6,18 @@ aliases:
 
 # Optime
 
+## Workshop 0.5.0 版本档案
+
+专题入口 [边缘图层的脏格重绘](optime/dirty-minimap-rendering.md)。
+
+本机 Workshop item `3387086485` 的 `mod.json:2-5` 声明 ApexLite 的 `0.5.0`，与本地 `Mods/Optime_0.3.2-pre/` 旧包并存。下方历史结论适用于 0.3.2-prerelease。
+
+- **实现方向** — QoL、渲染节流和 Actor 批处理优化。当前源码包含 `ActorJobFlatten`、`FastMinimapRenderer` 和 `QuantumSpriteThrottle`。
+- **技术证据** — `ActorJobFlatten` 否决多处独立 BatchActors pass，将部分逐 Actor 运算搬进 `u4_deadCheck` 的合并循环，例如直接调用 `actor.u8_checkUpdateTimers(elapsed)`（`Optimizations/ActorJobFlatten.cs:12-69,72-124`）。与挂同一 batch 方法的 `ref:zhutian-shenzuo` 有需要验证的时序交互。
+- **技术证据** — `FastMinimapRenderer` 在地图重建与清理时重置 dirty 位和列表，用 dirty tiles 计算像素，之后仍调用 `SetPixels32` 并上传纹理（`Optimizations/FastMinimapRenderer.cs:16-51`）。
+- **技术证据** — `QuantumSpriteThrottle` 根据资产与帧取模跳过部分整段更新，未跳过的路径仍检查低画质分支、debug 选项与 draw call（`Optimizations/QuantumSpriteThrottle.cs:25-55`）。
+- **复用判断** — 渲染 dirty list 与模拟 pass 合并应单独衡量。此处确认数据流和 patch 交叠，性能收益和原版顺序等价性暂无实测。Mostly Verified。
+
 ## Identity
 
 - Name: Optime v0.3.2-pre

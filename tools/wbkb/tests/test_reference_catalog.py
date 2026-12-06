@@ -27,6 +27,16 @@ class ReferenceCatalogTests(unittest.TestCase):
                         "confidence": "Mostly Verified", "custom_evidence": "Code/Main.cs:12",
                         "tier": "A", "harmony": True, "ui": False, "assets": True,
                         "persistence": True}
+            profiles = generator.OUT / "mods"
+            branch = profiles / "later-intake" / "branch"
+            branch.mkdir(parents=True)
+            (profiles / "later-intake.md").write_text(
+                "[Branch](later-intake/branch.md#details)\n[Sibling](other.md)\n"
+                "[Repeated](./later-intake/branch.md)\n", encoding="utf-8")
+            branch.with_suffix(".md").write_text("[Detail](branch/detail.md)\n", encoding="utf-8")
+            (branch / "detail.md").write_text("# Detail\n", encoding="utf-8")
+            (profiles / "other.md").write_text("# Other\n", encoding="utf-8")
+            (branch.parent / "orphan.md").write_text("# Orphan\n", encoding="utf-8")
             (generator.OUT / "catalog.json").write_text(json.dumps([retained]), encoding="utf-8")
             matrix = ["ref:later-intake", "City", "primary", "7", "Mostly Verified"]
             with open(generator.OUT / "system-matrix.csv", "w", newline="", encoding="utf-8") as f:
@@ -41,10 +51,15 @@ class ReferenceCatalogTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 generator.main()
             catalog = json.loads((generator.OUT / "catalog.json").read_text(encoding="utf-8"))
-            self.assertIn(retained, catalog)
             ids = [entry["source_id"] for entry in catalog]
             self.assertEqual(len(ids), len(set(ids)))
             self.assertIn("ref:civilization-trait-expansion", ids)
+            by_id = {entry["source_id"]: entry for entry in catalog}
+            self.assertEqual(by_id["ref:later-intake"], {
+                **retained,
+                "key_files": ["mods/later-intake.md", "mods/later-intake/branch.md",
+                              "mods/later-intake/branch/detail.md"],
+            })
             with open(generator.OUT / "system-matrix.csv", encoding="utf-8", newline="") as f:
                 self.assertIn(matrix, list(csv.reader(f)))
             patterns = [json.loads(line) for line in
@@ -54,7 +69,7 @@ class ReferenceCatalogTests(unittest.TestCase):
             with open(csv_path, encoding="utf-8", newline="") as f:
                 self.assertIn("ref:later-intake", {row["mod_id"] for row in csv.DictReader(f)})
 
-            before = {p.name: p.read_bytes() for p in generator.OUT.iterdir()}
+            before = {p.name: p.read_bytes() for p in generator.OUT.iterdir() if p.is_file()}
             with contextlib.redirect_stdout(io.StringIO()):
                 generator.main()
-            self.assertEqual(before, {p.name: p.read_bytes() for p in generator.OUT.iterdir()})
+            self.assertEqual(before, {p.name: p.read_bytes() for p in generator.OUT.iterdir() if p.is_file()})

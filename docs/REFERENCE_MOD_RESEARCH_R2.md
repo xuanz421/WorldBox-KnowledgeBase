@@ -3,6 +3,8 @@
 Batch R2-0（inventory，无机制研究）。产出日期：2026-09-08。
 基线：catalog 21 mods / registry 21 条 / system-matrix 21 mods，全部一致。
 
+2026-12-03 补充：R2-E 的源码缺口已解除。`ref:economymod` 归档了本机 `2.3.5` 源码及 `1.2.1fix` DLL 的 ILSpy 证据。本页的条数、路径和 blocked 字样保留 R2-0 当时的调查状态。
+
 ## Current Baseline
 
 当前正式 21 mods（`knowledge/reference-mods/catalog.json`，Tier A9/B8/C4）。
@@ -22,7 +24,7 @@ Batch R2-0（inventory，无机制研究）。产出日期：2026-09-08。
 
 SAME：其余 21 个既有 reference mods 全部 UNCHANGED（含 guigu/xuanmen/xuanjian 三个修仙 mod）。
 MISSING：无。
-Cultiway-Reborn 克隆位置：`E:\WorldBox Modding\ReferenceSources\Cultiway-Reborn`（WBKB repo 外部 source 区域，read-only 使用）。
+Cultiway-Reborn 当时克隆在本机的外部 `ReferenceSources/Cultiway-Reborn` 目录，以 read-only 方式使用。
 
 ## Coverage Impact
 

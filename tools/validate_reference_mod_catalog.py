@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+from gen_reference_mod_catalog import profile_key_files
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "knowledge" / "reference-mods"
 
@@ -19,8 +21,8 @@ csv_rows = list(csv.DictReader(open(OUT / "catalog.csv", encoding="utf-8")))
 matrix = list(csv.DictReader(open(OUT / "system-matrix.csv", encoding="utf-8")))
 patterns = [json.loads(line) for line in (OUT / "pattern-candidates.jsonl").read_text(encoding="utf-8").splitlines() if line]
 
-if len(catalog) != 28:
-    problems.append(f"catalog has {len(catalog)} entries, expected 28")
+if len(catalog) != 36:
+    problems.append(f"catalog has {len(catalog)} entries, expected 36")
 if len(profiles) != len(catalog):
     problems.append(f"{len(profiles)} profiles vs {len(catalog)} catalog entries")
 
@@ -29,12 +31,25 @@ profile_ids = {f"ref:{p[:-3]}" for p in profiles}
 if catalog_ids != profile_ids:
     problems.append(f"id mismatch: {catalog_ids ^ profile_ids}")
 
+indexed_topics: set[str] = set()
 for entry in catalog:
     link = OUT / entry["profile"]
     if not link.is_file():
         problems.append(f"broken profile link: {entry['profile']}")
+    expected_files = profile_key_files(OUT, entry["profile"])
+    if entry.get("key_files") != expected_files:
+        problems.append(f"{entry['source_id']}: key_files does not match profile navigation")
+    for topic in expected_files[1:]:
+        if not (OUT / topic).is_file():
+            problems.append(f"broken topic link: {topic}")
+        indexed_topics.add(topic)
     if not entry["primary_systems"]:
         problems.append(f"{entry['source_id']}: no primary system")
+
+all_topics = {path.relative_to(OUT).as_posix() for path in (OUT / "mods").glob("**/*.md")
+              if path.parent != OUT / "mods"}
+for topic in sorted(all_topics - indexed_topics):
+    problems.append(f"topic is not reachable from its profile: {topic}")
 
 if len(csv_rows) != len(catalog):
     problems.append(f"catalog.csv rows {len(csv_rows)} != {len(catalog)}")

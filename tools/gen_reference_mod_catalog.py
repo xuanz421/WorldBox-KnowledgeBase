@@ -9,14 +9,16 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "knowledge" / "reference-mods"
 
 MODS = [
     dict(id="ref:guigu-cultivation", name="Guigu Cultivation", tier="A", conf="Mostly Verified",
-         summary="完整修仙/武道体系：月结修炼、境界突破、功法绝技、轮回转世、宗门王国社会系统，含大量读档稳定性补丁",
+         summary="修仙/武道模拟：月结修炼、境界突破、轮回与宗门；1.0.6.8 重制版另有换档清理/引用恢复注册表与战斗快照",
          primary=["Actor", "Traits", "Combat", "Kingdom", "Save/Persistence"],
          secondary=["City", "Events", "UI", "World", "Mod Lifecycle", "Utility"],
          techniques=["Harmony Prefix", "Harmony Postfix", "Harmony Transpiler", "Reflection", "Asset registration", "Custom data", "Save/load", "Event subscription", "UI injection", "Localization"],
@@ -131,13 +133,14 @@ MODS = [
          patterns=[("generic-type-manual-harmony-patch", "MakeGenericType+CreateProcessor 泛型 patch"),
                    ("powers-clone-drop-power-template", "powers.clone+DropAsset 落地触发神力"),
                    ("button-builder-fluent-ui", "Builder 模式纯代码按钮")]),
-    dict(id="ref:optime", name="Optime", tier="B", conf="Verified",
-         summary="QoL+性能：相机静止跳帧/暂停冻结弹道/屏蔽分析/高帧率模拟平滑/开发者模式；Feature<T> 开关框架",
+    dict(id="ref:optime", name="Optime", tier="B", conf="Mostly Verified",
+         summary="QoL 与性能；旧版 Feature<T> 开关框架，Workshop 0.5.0 有 Actor pass 合并、minimap dirty list 和 sprite 节流",
          primary=["Utility", "World"],
          secondary=["UI", "Mod Lifecycle"],
-         techniques=["Harmony Prefix", "Config callback hot-toggle"],
+         techniques=["Harmony Prefix", "Config callback hot-toggle", "Dirty tracking", "Batch processing"],
          harmony=True, ui=False, assets=False, persistence=False, evidence=5,
-         wb=["Config", "MapBox.calculateCurElapsed", "ZoneCamera.update", "Projectile.update", "MapStats.recalcCounters"],
+         wb=["Config", "MapBox.calculateCurElapsed", "ZoneCamera.update", "Projectile.update", "MapStats.recalcCounters",
+             "BatchActors.u4_deadCheck", "BatchActors.u8_checkUpdateTimers", "WorldLayerEdges.redraw", "QuantumSpriteManager.updateSystems"],
          nml=["BasicMod<T>/GetConfig (Verified)", "default_config.json Callback (Verified)"],
          patterns=[("feature-toggle-framework", "Feature<T> 组件+配置回调热切换补丁"),
                    ("frame-rate-adaptive-sim", "按帧率缩放模拟步长")]),
@@ -255,6 +258,28 @@ MODS = [
 ]
 
 
+def profile_key_files(root: Path, profile: str) -> list[str]:
+    """List a profile and the Markdown topics reachable under its own tree."""
+    root = root.resolve()
+    pages = [(root / profile).resolve()]
+    seen = set(pages)
+    for page in pages:
+        if not page.is_file():
+            continue
+        subtree = page.with_suffix("")
+        for target in re.findall(r"\]\(<?([^)>\r\n]+)>?\)", page.read_text(encoding="utf-8")):
+            link = urlsplit(target)
+            path = Path(unquote(link.path))
+            if link.scheme or link.netloc or path.is_absolute() or path.suffix != ".md":
+                continue
+            child = (page.parent / path).resolve()
+            if not child.is_relative_to(subtree) or child in seen:
+                continue
+            pages.append(child)
+            seen.add(child)
+    return [page.relative_to(root).as_posix() for page in pages]
+
+
 def main() -> None:
     # Later intakes may be curated directly in the catalogue. Preserve them
     # rather than silently dropping their profiles and evidence on regeneration.
@@ -289,7 +314,7 @@ def main() -> None:
             "ui": mod["ui"],
             "assets": mod["assets"],
             "persistence": mod["persistence"],
-            "key_files": [f"mods/{mod_id}.md"],
+            "key_files": [],
             "pattern_candidates": [p[0] for p in mod["patterns"]],
             "confidence": mod["conf"],
             "profile": f"mods/{mod_id}.md",
@@ -316,6 +341,8 @@ def main() -> None:
     catalog.extend(retained)
     existing_order = {entry["source_id"]: i for i, entry in enumerate(existing_catalog)}
     catalog.sort(key=lambda entry: existing_order.get(entry["source_id"], len(existing_order)))
+    for entry in catalog:
+        entry["key_files"] = profile_key_files(OUT, entry["profile"])
     matrix_rows.extend([[row[key] for key in
                          ("mod_id", "system", "role", "evidence_count", "confidence")]
                         for row in existing_matrix if row["mod_id"] in retained_ids])
