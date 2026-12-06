@@ -3,7 +3,7 @@
     "source_id": "ref:guigu-cultivation",
     "name": "Guigu Cultivation",
     "tier": "A",
-    "summary": "完整修仙/武道体系：月结修炼、境界突破、功法绝技、轮回转世、宗门王国社会系统，含大量读档稳定性补丁",
+    "summary": "修仙/武道模拟：月结修炼、境界突破、轮回与宗门；1.0.6.8 重制版另有换档清理/引用恢复注册表与战斗快照",
     "primary_systems": [
       "Actor",
       "Traits",
@@ -50,7 +50,8 @@
     "assets": true,
     "persistence": true,
     "key_files": [
-      "mods/guigu-cultivation.md"
+      "mods/guigu-cultivation.md",
+      "mods/guigu-cultivation/world-load-stabilization.md"
     ],
     "pattern_candidates": [
       "per-patch-isolated-patching",
@@ -504,7 +505,7 @@
     "source_id": "ref:biology",
     "name": "生物学",
     "tier": "A",
-    "summary": "器官系统与健康模拟：47 器官五路合成瞬时状态/~120 疾病静态表/手术状态突变链/选中单位单点模拟，零持久化读档全失（有意设计），die prefix 快照复活链",
+    "summary": "器官与疾病模拟；1.1.4 包含寿命覆盖、世界隔离与可选本地对白配音",
     "primary_systems": [
       "Actor",
       "Traits",
@@ -521,7 +522,8 @@
       "Static dictionary state",
       "UI injection",
       "Death snapshot",
-      "Selected-unit simulation"
+      "Selected-unit simulation",
+      "Local process lifecycle"
     ],
     "worldbox_api_areas": [
       "Actor.updateStats",
@@ -530,7 +532,8 @@
       "Actor.traits",
       "BabyMaker.makeBaby",
       "UnitWindow.OnEnable",
-      "actor.data"
+      "actor.data",
+      "Actor.data"
     ],
     "nml_api_areas": [
       "BasicMod<T>.OnModLoad (Verified)"
@@ -540,7 +543,10 @@
     "assets": false,
     "persistence": false,
     "key_files": [
-      "mods/biology.md"
+      "mods/biology.md",
+      "mods/biology/lifespan-and-world-reset.md",
+      "mods/biology/architecture.md",
+      "mods/biology/organs-health.md"
     ],
     "pattern_candidates": [
       "selected-actor-singlepoint-simulation",
@@ -678,7 +684,15 @@
     "assets": true,
     "persistence": true,
     "key_files": [
-      "mods/ancient-warfare-3.md"
+      "mods/ancient-warfare-3.md",
+      "mods/ancient-warfare-3/async-and-performance.md",
+      "mods/ancient-warfare-3/persistence-archive.md",
+      "mods/ancient-warfare-3/army-rts.md",
+      "mods/ancient-warfare-3/mandate-diplomacy-vassalage.md",
+      "mods/ancient-warfare-3/court-county-schools.md",
+      "mods/ancient-warfare-3/content-naming.md",
+      "mods/ancient-warfare-3/ui-api-multiplayer.md",
+      "mods/ancient-warfare-3/patch-catalog.md"
     ],
     "pattern_candidates": [
       "sqlite-sidecar-save-archive",
@@ -748,7 +762,7 @@
     "source_id": "ref:optime",
     "name": "Optime",
     "tier": "B",
-    "summary": "QoL+性能：相机静止跳帧/暂停冻结弹道/屏蔽分析/高帧率模拟平滑/开发者模式；Feature<T> 开关框架",
+    "summary": "QoL 与性能；旧版 Feature<T> 开关框架，Workshop 0.5.0 有 Actor pass 合并、minimap dirty list 和 sprite 节流",
     "primary_systems": [
       "Utility",
       "World"
@@ -759,14 +773,20 @@
     ],
     "techniques": [
       "Harmony Prefix",
-      "Config callback hot-toggle"
+      "Config callback hot-toggle",
+      "Dirty tracking",
+      "Batch processing"
     ],
     "worldbox_api_areas": [
       "Config",
       "MapBox.calculateCurElapsed",
       "ZoneCamera.update",
       "Projectile.update",
-      "MapStats.recalcCounters"
+      "MapStats.recalcCounters",
+      "BatchActors.u4_deadCheck",
+      "BatchActors.u8_checkUpdateTimers",
+      "WorldLayerEdges.redraw",
+      "QuantumSpriteManager.updateSystems"
     ],
     "nml_api_areas": [
       "BasicMod<T>/GetConfig (Verified)",
@@ -777,13 +797,14 @@
     "assets": false,
     "persistence": false,
     "key_files": [
-      "mods/optime.md"
+      "mods/optime.md",
+      "mods/optime/dirty-minimap-rendering.md"
     ],
     "pattern_candidates": [
       "feature-toggle-framework",
       "frame-rate-adaptive-sim"
     ],
-    "confidence": "Verified",
+    "confidence": "Mostly Verified",
     "profile": "mods/optime.md"
   },
   {
@@ -1101,7 +1122,7 @@
     "source_id": "ref:funboost",
     "name": "FunBoost",
     "tier": "B",
-    "summary": "42 项运行时可开关的 Harmony 补丁包：行为/视觉/权能反应/城市经济四大类 skip 与增强，JSON 声明式配置回调驱动，纯补丁包范式样板",
+    "summary": "配置驱动的玩法与 QoL patch；1.1.6 取样双城市殖民、溃逃与基因消费点",
     "primary_systems": [
       "Mod Lifecycle",
       "AI",
@@ -1131,7 +1152,10 @@
       "City.addZone",
       "AssetManager.gene_library",
       "MapBox.calculateCurElapsed",
-      "SaveManager.loadWorld"
+      "SaveManager.loadWorld",
+      "BehKingCheckNewCityFoundation.execute",
+      "Actor.checkLand",
+      "SubspeciesManager.newSpecies"
     ],
     "nml_api_areas": [
       "BasicMod<T>/GetConfig (Verified)",
@@ -1143,7 +1167,8 @@
     "assets": false,
     "persistence": false,
     "key_files": [
-      "mods/funboost.md"
+      "mods/funboost.md",
+      "mods/funboost/config-and-behaviour-patches.md"
     ],
     "pattern_candidates": [
       "config-toggle-skip-prefix",
@@ -1151,7 +1176,7 @@
       "decision-injection-postfix",
       "config-callback-runtime-reapply"
     ],
-    "confidence": "Verified",
+    "confidence": "Mostly Verified",
     "profile": "mods/funboost.md"
   },
   {
@@ -1297,7 +1322,7 @@
     "source_id": "ref:zhutian-shenzuo",
     "name": "诸天神座",
     "tier": "B",
-    "summary": "万象修仙框架测试版：词条获取/技能/职业体系、天劫三态状态机、起源领域、源脉地图生成、存档级快照时间线时间神殿（自述测试范围仅 10 特质，其余为完整实现）",
+    "summary": "事件与本源、时间神殿；0.3.3 新版证据包含 Actor dispatcher 和快照目录恢复",
     "primary_systems": [
       "Actor",
       "Combat",
@@ -1323,7 +1348,8 @@
       "Save-folder snapshot timeline",
       "Asset registration",
       "UI injection",
-      "MonoBehaviour updater"
+      "MonoBehaviour updater",
+      "Batch processing"
     ],
     "worldbox_api_areas": [
       "Actor.getHit",
@@ -1343,7 +1369,8 @@
     "assets": true,
     "persistence": true,
     "key_files": [
-      "mods/zhutian-shenzuo.md"
+      "mods/zhutian-shenzuo.md",
+      "mods/zhutian-shenzuo/time-temple-persistence.md"
     ],
     "pattern_candidates": [
       "u8-batch-dispatch-tick-gate",
@@ -1413,7 +1440,10 @@
     "assets": true,
     "persistence": true,
     "key_files": [
-      "mods/civilization-trait-expansion.md"
+      "mods/civilization-trait-expansion.md",
+      "mods/civilization-trait-expansion/city-economy.md",
+      "mods/civilization-trait-expansion/imperial-administration.md",
+      "mods/civilization-trait-expansion/feudal-partition.md"
     ],
     "pattern_candidates": [
       "culture-trait-city-consumption",
@@ -1423,5 +1453,392 @@
     ],
     "confidence": "Mostly Verified",
     "profile": "mods/civilization-trait-expansion.md"
+  },
+  {
+    "source_id": "ref:economymod",
+    "name": "古典经济学",
+    "tier": "A",
+    "summary": "王国宏观统计、财政、银行与抉择事件；2.3.5 源码和 1.2.1fix DLL 反编译双版本证据",
+    "primary_systems": [
+      "Resources",
+      "Kingdom",
+      "City",
+      "Save/Persistence"
+    ],
+    "secondary_systems": [
+      "Actor",
+      "UI",
+      "Events",
+      "Diplomacy",
+      "War"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Background worker",
+      "Frame-sliced scheduler",
+      "Custom data",
+      "Save/load",
+      "Reflection"
+    ],
+    "worldbox_api_areas": [
+      "BehActorGiveTax.execute",
+      "Actor.paidTax",
+      "SaveManager.saveWorldToDirectory",
+      "MapBox.finishingUpLoading"
+    ],
+    "nml_api_areas": [
+      "BasicMod<T>.OnModLoad"
+    ],
+    "harmony": true,
+    "ui": true,
+    "assets": true,
+    "persistence": true,
+    "key_files": [
+      "mods/economymod.md",
+      "mods/economymod/tax-and-treasury.md",
+      "mods/economymod/statistics-worker.md",
+      "mods/economymod/legacy-1.2.1fix.md"
+    ],
+    "pattern_candidates": [
+      "budgeted-annual-stages"
+    ],
+    "confidence": "Mostly Verified",
+    "profile": "mods/economymod.md"
+  },
+  {
+    "source_id": "ref:bingyuan",
+    "name": "兵源",
+    "tier": "B",
+    "summary": "批量征兵、招募与军饷成本、阵型和抚恤；追踪与外交大修的共享征兵入口",
+    "primary_systems": [
+      "War",
+      "Combat",
+      "City"
+    ],
+    "secondary_systems": [
+      "Actor",
+      "Resources",
+      "AI"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Rate limiting",
+      "Config gating"
+    ],
+    "worldbox_api_areas": [
+      "City.tryToMakeWarrior",
+      "City.makeWarrior",
+      "City.checkIfWarriorStillOk",
+      "Actor.die"
+    ],
+    "nml_api_areas": [
+      "BasicMod<T>.OnModLoad",
+      "default_config.json Callback"
+    ],
+    "harmony": true,
+    "ui": false,
+    "assets": false,
+    "persistence": false,
+    "key_files": [
+      "mods/bingyuan.md",
+      "mods/bingyuan/recruitment-and-pay.md",
+      "mods/bingyuan/formation-and-slots.md"
+    ],
+    "pattern_candidates": [
+      "city-draft-rate-and-budget"
+    ],
+    "confidence": "Mostly Verified",
+    "profile": "mods/bingyuan.md"
+  },
+  {
+    "source_id": "ref:diplomacy-overhaul",
+    "name": "外交大修",
+    "tier": "A",
+    "summary": "附庸、议和及选举与政策，独立财政账本、军饷和军械结算",
+    "primary_systems": [
+      "Diplomacy",
+      "Kingdom",
+      "War",
+      "Resources"
+    ],
+    "secondary_systems": [
+      "Clan",
+      "Alliance",
+      "City",
+      "Combat",
+      "UI",
+      "Save/Persistence"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Custom data",
+      "Custom scheduler",
+      "Circuit breaker"
+    ],
+    "worldbox_api_areas": [
+      "BehActorGiveTax.payTributeToKing",
+      "City.tryToMakeWarrior",
+      "KingdomBehCheckKing.execute",
+      "Kingdom.data"
+    ],
+    "nml_api_areas": [
+      "BasicMod<T>.OnModLoad",
+      "default_config.json Callback"
+    ],
+    "harmony": true,
+    "ui": true,
+    "assets": true,
+    "persistence": true,
+    "key_files": [
+      "mods/diplomacy-overhaul.md",
+      "mods/diplomacy-overhaul/tribute-and-fiscal-calendar.md",
+      "mods/diplomacy-overhaul/vassal-wars-and-treaties.md"
+    ],
+    "pattern_candidates": [
+      "mod-subsystem-circuit-breaker"
+    ],
+    "confidence": "Mostly Verified",
+    "profile": "mods/diplomacy-overhaul.md"
+  },
+  {
+    "source_id": "ref:zong-fa-zhi",
+    "name": "宗法制",
+    "tier": "A",
+    "summary": "宗谱、分家、宗子与王位继承、摄政和编年；纯决策内核与 Unity 世界提交分层",
+    "primary_systems": [
+      "Clan",
+      "Kingdom",
+      "Save/Persistence",
+      "Events"
+    ],
+    "secondary_systems": [
+      "Actor",
+      "City",
+      "Culture",
+      "UI"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Reflection",
+      "Custom data",
+      "Save/load"
+    ],
+    "worldbox_api_areas": [
+      "KingdomBehCheckKing.execute",
+      "Kingdom.setKing",
+      "Kingdom.trySetRoyalClan",
+      "SuccessionTool.getKingFromRoyalClan"
+    ],
+    "nml_api_areas": [
+      "BasicMod<T>.OnModLoad"
+    ],
+    "harmony": true,
+    "ui": true,
+    "assets": true,
+    "persistence": true,
+    "key_files": [
+      "mods/zong-fa-zhi.md",
+      "mods/zong-fa-zhi/succession-and-ledger.md",
+      "mods/zong-fa-zhi/kinship-and-clan-splitting.md"
+    ],
+    "pattern_candidates": [
+      "succession-decision-and-commit"
+    ],
+    "confidence": "Mostly Verified",
+    "profile": "mods/zong-fa-zhi.md"
+  },
+  {
+    "source_id": "ref:chronicle",
+    "name": "Chronicle",
+    "tier": "B",
+    "summary": "疆域与军队异频录制、地图回放和图像导出，GZip 二进制 sidecar",
+    "primary_systems": [
+      "Map",
+      "Save/Persistence",
+      "UI"
+    ],
+    "secondary_systems": [
+      "World",
+      "City",
+      "Kingdom",
+      "War"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Save/load",
+      "Run-length encoding"
+    ],
+    "worldbox_api_areas": [
+      "SaveManager.loadData",
+      "SaveManager.saveWorldToDirectory",
+      "MapBox.finishMakingWorld",
+      "MapBox.getCurWorldTime"
+    ],
+    "nml_api_areas": [
+      "BasicMod<T>.OnModLoad",
+      "PowerButtonCreator.GetTab"
+    ],
+    "harmony": true,
+    "ui": true,
+    "assets": true,
+    "persistence": true,
+    "key_files": [
+      "mods/chronicle.md",
+      "mods/chronicle/history-sampling-and-encoding.md"
+    ],
+    "pattern_candidates": [
+      "multi-rate-map-history"
+    ],
+    "confidence": "Mostly Verified",
+    "profile": "mods/chronicle.md"
+  },
+  {
+    "source_id": "ref:civilization-tech",
+    "name": "文明科技",
+    "tier": "B",
+    "summary": "Culture 科技树、知识进度、属性重算与多个建筑消费点门禁",
+    "primary_systems": [
+      "Culture",
+      "Buildings",
+      "Items"
+    ],
+    "secondary_systems": [
+      "City",
+      "Actor",
+      "Assets",
+      "Save/Persistence",
+      "UI"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Custom data",
+      "Custom scheduler",
+      "Save/load"
+    ],
+    "worldbox_api_areas": [
+      "Culture.data",
+      "Culture.recalcBaseStats",
+      "CityBehBuild.canUseBuildAsset",
+      "BuildingManager.canBuildFrom"
+    ],
+    "nml_api_areas": [
+      "BasicMod<T>.OnModLoad",
+      "BasicMod<T>.GetConfig"
+    ],
+    "harmony": true,
+    "ui": true,
+    "assets": true,
+    "persistence": true,
+    "key_files": [
+      "mods/civilization-tech.md",
+      "mods/civilization-tech/research-and-consumption.md"
+    ],
+    "pattern_candidates": [
+      "culture-research-state"
+    ],
+    "confidence": "Mostly Verified",
+    "profile": "mods/civilization-tech.md"
+  },
+  {
+    "source_id": "ref:crown-of-thorns-and-sword",
+    "name": "荆冠与剑",
+    "tier": "A",
+    "summary": "军镇、内库与城池交易、强弱附庸、王室联姻；追踪交易提交顺序及参战联动",
+    "primary_systems": [
+      "Diplomacy",
+      "War",
+      "Kingdom",
+      "City"
+    ],
+    "secondary_systems": [
+      "Clan",
+      "UI",
+      "Resources",
+      "Religion",
+      "Save/Persistence"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Reflection",
+      "Custom data",
+      "Custom scheduler"
+    ],
+    "worldbox_api_areas": [
+      "City.joinAnotherKingdom",
+      "City.makeWarrior",
+      "DiplomacyManager.startWar",
+      "Kingdom.setKing"
+    ],
+    "nml_api_areas": [
+      "IMod",
+      "ILocalizable",
+      "IReloadable"
+    ],
+    "harmony": true,
+    "ui": true,
+    "assets": true,
+    "persistence": true,
+    "key_files": [
+      "mods/crown-of-thorns-and-sword.md",
+      "mods/crown-of-thorns-and-sword/city-trade-and-merger.md",
+      "mods/crown-of-thorns-and-sword/fiscal-head-tax.md"
+    ],
+    "pattern_candidates": [],
+    "confidence": "Mostly Verified",
+    "profile": "mods/crown-of-thorns-and-sword.md"
+  },
+  {
+    "source_id": "ref:subspecies-expansion",
+    "name": "亚种拓展",
+    "tier": "A",
+    "summary": "亚种特质和行为扩展；2.6.0 拆出社会脑区，增加肉畜、牧群与无国家仪式",
+    "primary_systems": [
+      "Traits",
+      "Actor",
+      "AI",
+      "Religion"
+    ],
+    "secondary_systems": [
+      "Kingdom",
+      "City",
+      "Assets",
+      "UI"
+    ],
+    "techniques": [
+      "Harmony Prefix",
+      "Harmony Postfix",
+      "Asset registration",
+      "Delayed initialization",
+      "Custom data"
+    ],
+    "worldbox_api_areas": [
+      "Subspecies.addTrait",
+      "SubspeciesTrait.decisions_assets",
+      "PlotAsset.canBeDoneByRole",
+      "Plot.checkInitiatorAndTargets"
+    ],
+    "nml_api_areas": [
+      "BasicMod<T>.OnModLoad"
+    ],
+    "harmony": true,
+    "ui": true,
+    "assets": true,
+    "persistence": true,
+    "key_files": [
+      "mods/subspecies-expansion.md",
+      "mods/subspecies-expansion/herd-and-livestock.md"
+    ],
+    "pattern_candidates": [
+      "subspecies-decision-asset-split"
+    ],
+    "confidence": "Mostly Verified",
+    "profile": "mods/subspecies-expansion.md"
   }
 ]

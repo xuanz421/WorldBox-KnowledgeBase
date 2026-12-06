@@ -7,6 +7,15 @@ aliases:
 
 # 生物学（Biology）
 
+## 1.1.4 版本档案
+
+本机包 `Mods/Biology1.1.4/`，55 个 C# 文件。版本由 `mod.json.close:2-5` 确认，包处于禁用状态。下面标为 1.0.7 的段落和子主题保留历史证据。新版条目为 Mostly Verified，静态追踪以下实现。
+
+- **实现方向** — 在器官与疾病模拟上加入寿命覆盖和角色对白配音。器官、伤病状态与新功能的持久化口径分别按版本判定。
+- **技术证据** — `MortalityGuard.NaturalDeathsPrefix` 从 Actor data 读取权威寿命覆盖，由登记缓存服务热路径。到上限时分别处理不朽单位、年龄死亡及已有伤病状态（`Code/MortalityGuard.cs:54-106`）。
+- **技术证据** — `BioTTS.EnsureServer / LaunchAsync` 检查开关、运行时、模型及端口后拉起本地服务，传递游戏 PID。服务监听 loopback，并有按父进程生命周期退出的路径（`Code/BioTTS.cs:57-107`，`VoiceService/bio_tts_server.py:262-299`）。
+- **复用判断** — 适合研究权威持久字段与热缓存分工、Unity 客户端与可选本地进程的生命周期边界。这里验证的是代码分支，安装、对话和语音效果未运行。
+
 ## Identity
 
 - Name: 生物学 1.0.7（信仰芙芙の博士，无 git）
@@ -101,6 +110,7 @@ Actor.{traits, addTrait, removeTrait, updateStats, getHit, birthEvent, precalcMo
 
 ## Research Map
 
+- [1.1.4 寿命覆盖与器官状态隔离](biology/lifespan-and-world-reset.md) — Actor 持久状态、自然死亡入口和按世界清理的运行态
 - [architecture.md](biology/architecture.md) — B0 架构基线：文件职责 / bootstrap / 状态所有权 / actor 生命周期 / 器官与疾病模型（架构级）/ 更新策略 / 持久化 / WorldBox 集成点 / 性能与兼容风险
 - [organs-health.md](biology/organs-health.md) — B1 器官与健康机制：状态合成 / 手术链（摘除/强化弱化/恢复）/ stats 反馈 / trait 交互 / 死亡与读档行为
 

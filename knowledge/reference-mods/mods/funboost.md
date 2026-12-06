@@ -6,6 +6,18 @@ aliases:
 
 # FunBoost（趣玩增益）
 
+## 1.1.6 版本档案
+
+专题入口 [配置回调、快速入库与殖民重入](funboost/config-and-behaviour-patches.md)。
+
+本机包 `Mods/FunBoost_1.1.6/`，45 个 C# 文件，`mod.json:2-7` 确认版本和 GUID `daybreak_funboost`。下方历史证据以 1.1.5 为版本锚；这里记录 1.1.6 已可见的实现，具体新增清单尚缺逐文件对照。
+
+- **实现方向** — 一套配置驱动的可选玩法和便利性补丁，当前取样包括双城市殖民、低生命溃逃与亚种负面基因调整。
+- **技术证据** — `BehKingCheckNewCityFoundation_execute_Postfix` 在符合条件时重新进入一次殖民行为，按 Actor ID 防递归，通过 finally 清理接线状态。前置条件在判空前读取 `pActor.getID()`，空参数时的健壮性依赖调用方（`Patch/KingdomColonizationPatch.cs:11-35`）。
+- **技术证据** — `PreventLowHealthFleeing_Prefix` 在有活着的敌方目标、单位有情绪且健康低于阈值时取消行为；其他分支允许原方法继续，但已清 `should_check_land_cancel` 标记（`Patch/FleePatch.cs:6-22`）。
+- **技术证据** — `SpeciesCleanBadGenes` 在创建亚种后清理指定 trait 并替换染色体中的目标条目，两个基因选择方法另共用一个 Postfix（`Patch/HarmlessGenesPatch.cs:9-51`）。
+- **复用判断** — 小型 QoL patch 也能提供可复用的配置 gate 和重入 guard。临时全局 flag 的覆盖范围、回滚和空参路径需要单独核查。新版为 Mostly Verified 的静态采样。
+
 ## Identity
 
 - Name: 趣玩增益FunBoost v1.1.5（mod.json:2-7，guid `daybreak_funboost`，author 半梦半醒）

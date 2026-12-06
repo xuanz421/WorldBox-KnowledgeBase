@@ -12,7 +12,7 @@ ref:biology,生物学,A,True,True,False,False,Actor|Traits|UI,Mostly Verified,mo
 ref:fanren-xiuxianzhuan,凡人修仙传,A,True,True,False,True,Actor|Traits|Combat|UI|World,Verified,mods/fanren-xiuxianzhuan.md
 ref:ancient-warfare-3,Ancient Warfare 3,A,True,True,True,True,Actor|City|Kingdom|War|Save/Persistence|UI|AI,Mostly Verified,mods/ancient-warfare-3.md
 ref:sandbox,Sandbox,B,True,True,True,False,Actor|City|Kingdom|UI,Verified,mods/sandbox.md
-ref:optime,Optime,B,True,False,False,False,Utility|World,Verified,mods/optime.md
+ref:optime,Optime,B,True,False,False,False,Utility|World,Mostly Verified,mods/optime.md
 ref:incensefiredway,IncensefiredWay,B,True,True,True,True,Traits|Actor,Mostly Verified,mods/incensefiredway.md
 ref:familytree,FamilyTree,B,True,True,False,False,UI,Verified,mods/familytree.md
 ref:buzzoff,BuzzOff,B,True,False,False,False,Buildings|Actor,Verified,mods/buzzoff.md
@@ -20,10 +20,18 @@ ref:mapdeal,MapDeal,B,False,True,False,False,Map,Verified,mods/mapdeal.md
 ref:creepmobboost,CreepMobBoost,B,False,False,True,False,Actor|Buildings,Verified,mods/creepmobboost.md
 ref:worldresilience,WorldResilience,B,True,False,True,False,Map|World,Verified,mods/worldresilience.md
 ref:boatrebalancebox,BoatRebalanceBox,B,True,False,True,False,Boats|Combat,Verified,mods/boatrebalancebox.md
-ref:funboost,FunBoost,B,True,True,False,False,Mod Lifecycle|AI|UI,Verified,mods/funboost.md
+ref:funboost,FunBoost,B,True,True,False,False,Mod Lifecycle|AI|UI,Mostly Verified,mods/funboost.md
 ref:nerffiredamage,NerfFireDamage,C,True,False,False,False,Combat,Verified,mods/nerffiredamage.md
 ref:unlock-all,Unlock all,C,True,False,False,False,World,Verified,mods/unlock-all.md
 ref:hanhai-unlock-all,寒海的全解锁,C,False,False,False,False,Utility,Verified,mods/hanhai-unlock-all.md
 ref:simple-chinese-localization,简单汉化,C,True,False,False,False,Localization,Verified,mods/simple-chinese-localization.md
 ref:zhutian-shenzuo,诸天神座,B,True,True,True,True,Actor|Combat|World|Save/Persistence|Traits|UI,Mostly Verified,mods/zhutian-shenzuo.md
 ref:civilization-trait-expansion,文明特质拓展,A,True,True,True,True,Culture|Kingdom|City|Buildings|Resources|Traits|Save/Persistence,Mostly Verified,mods/civilization-trait-expansion.md
+ref:economymod,古典经济学,A,True,True,True,True,Resources|Kingdom|City|Save/Persistence,Mostly Verified,mods/economymod.md
+ref:bingyuan,兵源,B,True,False,False,False,War|Combat|City,Mostly Verified,mods/bingyuan.md
+ref:diplomacy-overhaul,外交大修,A,True,True,True,True,Diplomacy|Kingdom|War|Resources,Mostly Verified,mods/diplomacy-overhaul.md
+ref:zong-fa-zhi,宗法制,A,True,True,True,True,Clan|Kingdom|Save/Persistence|Events,Mostly Verified,mods/zong-fa-zhi.md
+ref:chronicle,Chronicle,B,True,True,True,True,Map|Save/Persistence|UI,Mostly Verified,mods/chronicle.md
+ref:civilization-tech,文明科技,B,True,True,True,True,Culture|Buildings|Items,Mostly Verified,mods/civilization-tech.md
+ref:crown-of-thorns-and-sword,荆冠与剑,A,True,True,True,True,Diplomacy|War|Kingdom|City,Mostly Verified,mods/crown-of-thorns-and-sword.md
+ref:subspecies-expansion,亚种拓展,A,True,True,True,True,Traits|Actor|AI|Religion,Mostly Verified,mods/subspecies-expansion.md

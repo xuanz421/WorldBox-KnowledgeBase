@@ -6,6 +6,17 @@ aliases:
 
 # Guigu Cultivation（鬼谷修仙）
 
+## 重制版 1.0.6.8 版本档案
+
+专题入口 [世界切换与读档分帧恢复](guigu-cultivation/world-load-stabilization.md)。
+
+本机包 `Mods/Guigu_Cultivation_Reset1.0.6.8/`，811 个 C# 文件，`mod.json:2-6` 声明鬼谷修仙[重制]及 `XIUXIAN_STANDALONE`。Stable ID 延续鬼谷修仙，本节证据相对重制版目录；下方证据沿用 1.0.6.2 的历史调查。
+
+- **实现方向** — 延续修仙进阶、境界与战斗，本次取样集中在大规模子系统如何换档和恢复运行。
+- **技术证据** — `ModWorldResetRegistry.RunAll / TryRun` 按注册顺序清理，可按 ID 单步触发，每步异常独立吞掉；`ModWorldReferenceStabilizerRegistry` 另处理宗门调度缓存、分批游标和世界引用稳定化，包含正在加载时避免重启 Actor batch 的护栏（`Code/Core/ModWorldResetRegistry.cs:29-93`，`Code/Core/ModWorldReferenceStabilizerRegistry.cs:23-81`）。
+- **技术证据** — `CombatSnapshotCache.CaptureFromUpdateStats` 以 Actor ID 保存伤害/攻速，读取按快照、实时属性、默认值回退，显式提供清整个世界和清单 Actor 的入口（`Code/Core/CombatSnapshotCache.cs:26-74`）。
+- **复用判断** — 独立的清理与恢复注册表有利于定位世界切换问题。空 catch 会减少失败可观测性，Actor ID 缓存依赖每条生命周期路径正确清理。尚未验证重制版所有生命周期调用点或对旧档的兼容性。Mostly Verified。
+
 ## Identity
 
 - Name: Guigu Cultivation（mod.json.close，guid `XIUXIAN_STANDALONE`，namespace XiuxianStandalone）

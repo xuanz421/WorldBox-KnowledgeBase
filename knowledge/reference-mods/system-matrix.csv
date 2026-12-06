@@ -23,6 +23,12 @@ ref:ancient-warfare-3,Mod Lifecycle,secondary,1,Mostly Verified
 ref:ancient-warfare-3,Save/Persistence,primary,4,Mostly Verified
 ref:ancient-warfare-3,UI,primary,4,Mostly Verified
 ref:ancient-warfare-3,War,primary,4,Mostly Verified
+ref:bingyuan,AI,secondary,1,Mostly Verified
+ref:bingyuan,Actor,secondary,1,Mostly Verified
+ref:bingyuan,City,primary,1,Mostly Verified
+ref:bingyuan,Combat,primary,1,Mostly Verified
+ref:bingyuan,Resources,secondary,1,Mostly Verified
+ref:bingyuan,War,primary,1,Mostly Verified
 ref:biology,Actor,primary,8,Mostly Verified
 ref:biology,Events,secondary,3,Mostly Verified
 ref:biology,Mod Lifecycle,secondary,1,Mostly Verified
@@ -45,6 +51,21 @@ ref:chinesename,Mod Lifecycle,primary,5,Verified
 ref:chinesename,Religion,secondary,1,Verified
 ref:chinesename,Save/Persistence,secondary,1,Verified
 ref:chinesename,Utility,primary,5,Verified
+ref:chronicle,City,secondary,1,Mostly Verified
+ref:chronicle,Kingdom,secondary,1,Mostly Verified
+ref:chronicle,Map,primary,1,Mostly Verified
+ref:chronicle,Save/Persistence,primary,1,Mostly Verified
+ref:chronicle,UI,primary,1,Mostly Verified
+ref:chronicle,War,secondary,1,Mostly Verified
+ref:chronicle,World,secondary,1,Mostly Verified
+ref:civilization-tech,Actor,secondary,1,Mostly Verified
+ref:civilization-tech,Assets,secondary,1,Mostly Verified
+ref:civilization-tech,Buildings,primary,1,Mostly Verified
+ref:civilization-tech,City,secondary,1,Mostly Verified
+ref:civilization-tech,Culture,primary,1,Mostly Verified
+ref:civilization-tech,Items,primary,1,Mostly Verified
+ref:civilization-tech,Save/Persistence,secondary,1,Mostly Verified
+ref:civilization-tech,UI,secondary,1,Mostly Verified
 ref:civilization-trait-expansion,Actor,secondary,1,Mostly Verified
 ref:civilization-trait-expansion,Assets,secondary,1,Mostly Verified
 ref:civilization-trait-expansion,Buildings,primary,5,Mostly Verified
@@ -66,6 +87,34 @@ ref:creepmobboost,Actor,primary,4,Verified
 ref:creepmobboost,Assets,secondary,1,Verified
 ref:creepmobboost,Buildings,primary,4,Verified
 ref:creepmobboost,Mod Lifecycle,secondary,1,Verified
+ref:crown-of-thorns-and-sword,City,primary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,Clan,secondary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,Diplomacy,primary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,Kingdom,primary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,Religion,secondary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,Resources,secondary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,Save/Persistence,secondary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,UI,secondary,1,Mostly Verified
+ref:crown-of-thorns-and-sword,War,primary,1,Mostly Verified
+ref:diplomacy-overhaul,Alliance,secondary,1,Mostly Verified
+ref:diplomacy-overhaul,City,secondary,1,Mostly Verified
+ref:diplomacy-overhaul,Clan,secondary,1,Mostly Verified
+ref:diplomacy-overhaul,Combat,secondary,1,Mostly Verified
+ref:diplomacy-overhaul,Diplomacy,primary,1,Mostly Verified
+ref:diplomacy-overhaul,Kingdom,primary,1,Mostly Verified
+ref:diplomacy-overhaul,Resources,primary,1,Mostly Verified
+ref:diplomacy-overhaul,Save/Persistence,secondary,1,Mostly Verified
+ref:diplomacy-overhaul,UI,secondary,1,Mostly Verified
+ref:diplomacy-overhaul,War,primary,1,Mostly Verified
+ref:economymod,Actor,secondary,1,Mostly Verified
+ref:economymod,City,primary,1,Mostly Verified
+ref:economymod,Diplomacy,secondary,1,Mostly Verified
+ref:economymod,Events,secondary,1,Mostly Verified
+ref:economymod,Kingdom,primary,1,Mostly Verified
+ref:economymod,Resources,primary,1,Mostly Verified
+ref:economymod,Save/Persistence,primary,1,Mostly Verified
+ref:economymod,UI,secondary,1,Mostly Verified
+ref:economymod,War,secondary,1,Mostly Verified
 ref:familytree,Actor,secondary,1,Verified
 ref:familytree,Clan,secondary,1,Verified
 ref:familytree,Events,secondary,1,Verified
@@ -86,18 +135,18 @@ ref:fanren-xiuxianzhuan,Traits,primary,6,Verified
 ref:fanren-xiuxianzhuan,UI,primary,6,Verified
 ref:fanren-xiuxianzhuan,Utility,secondary,1,Verified
 ref:fanren-xiuxianzhuan,World,primary,6,Verified
-ref:funboost,AI,primary,5,Verified
-ref:funboost,Actor,secondary,1,Verified
-ref:funboost,Assets,secondary,1,Verified
-ref:funboost,Boats,secondary,1,Verified
-ref:funboost,City,secondary,1,Verified
-ref:funboost,Culture,secondary,1,Verified
-ref:funboost,Items,secondary,1,Verified
-ref:funboost,Map,secondary,1,Verified
-ref:funboost,Mod Lifecycle,primary,5,Verified
-ref:funboost,Resources,secondary,1,Verified
-ref:funboost,Save/Persistence,secondary,1,Verified
-ref:funboost,UI,primary,5,Verified
+ref:funboost,AI,primary,5,Mostly Verified
+ref:funboost,Actor,secondary,1,Mostly Verified
+ref:funboost,Assets,secondary,1,Mostly Verified
+ref:funboost,Boats,secondary,1,Mostly Verified
+ref:funboost,City,secondary,1,Mostly Verified
+ref:funboost,Culture,secondary,1,Mostly Verified
+ref:funboost,Items,secondary,1,Mostly Verified
+ref:funboost,Map,secondary,1,Mostly Verified
+ref:funboost,Mod Lifecycle,primary,5,Mostly Verified
+ref:funboost,Resources,secondary,1,Mostly Verified
+ref:funboost,Save/Persistence,secondary,1,Mostly Verified
+ref:funboost,UI,primary,5,Mostly Verified
 ref:guigu-cultivation,Actor,primary,7,Mostly Verified
 ref:guigu-cultivation,City,secondary,1,Mostly Verified
 ref:guigu-cultivation,Combat,primary,7,Mostly Verified
@@ -123,10 +172,10 @@ ref:mapdeal,UI,secondary,1,Verified
 ref:mapdeal,World,secondary,1,Verified
 ref:nerffiredamage,Combat,primary,2,Verified
 ref:nerffiredamage,Utility,secondary,1,Verified
-ref:optime,Mod Lifecycle,secondary,1,Verified
-ref:optime,UI,secondary,1,Verified
-ref:optime,Utility,primary,5,Verified
-ref:optime,World,primary,5,Verified
+ref:optime,Mod Lifecycle,secondary,1,Mostly Verified
+ref:optime,UI,secondary,1,Mostly Verified
+ref:optime,Utility,primary,5,Mostly Verified
+ref:optime,World,primary,5,Mostly Verified
 ref:powerbox,Actor,secondary,1,Verified
 ref:powerbox,Assets,primary,5,Verified
 ref:powerbox,City,secondary,1,Verified
@@ -156,6 +205,14 @@ ref:shtoolkit,Utility,primary,5,Mostly Verified
 ref:shtoolkit,World,secondary,1,Mostly Verified
 ref:simple-chinese-localization,Localization,primary,2,Verified
 ref:simple-chinese-localization,UI,secondary,1,Verified
+ref:subspecies-expansion,AI,primary,1,Mostly Verified
+ref:subspecies-expansion,Actor,primary,1,Mostly Verified
+ref:subspecies-expansion,Assets,secondary,1,Mostly Verified
+ref:subspecies-expansion,City,secondary,1,Mostly Verified
+ref:subspecies-expansion,Kingdom,secondary,1,Mostly Verified
+ref:subspecies-expansion,Religion,primary,1,Mostly Verified
+ref:subspecies-expansion,Traits,primary,1,Mostly Verified
+ref:subspecies-expansion,UI,secondary,1,Mostly Verified
 ref:thefantasyworld,Actor,primary,5,Mostly Verified
 ref:thefantasyworld,Assets,secondary,1,Mostly Verified
 ref:thefantasyworld,Combat,primary,5,Mostly Verified
@@ -216,3 +273,11 @@ ref:zhutian-shenzuo,Traits,primary,5,Mostly Verified
 ref:zhutian-shenzuo,UI,primary,5,Mostly Verified
 ref:zhutian-shenzuo,Utility,secondary,1,Mostly Verified
 ref:zhutian-shenzuo,World,primary,5,Mostly Verified
+ref:zong-fa-zhi,Actor,secondary,1,Mostly Verified
+ref:zong-fa-zhi,City,secondary,1,Mostly Verified
+ref:zong-fa-zhi,Clan,primary,1,Mostly Verified
+ref:zong-fa-zhi,Culture,secondary,1,Mostly Verified
+ref:zong-fa-zhi,Events,primary,1,Mostly Verified
+ref:zong-fa-zhi,Kingdom,primary,1,Mostly Verified
+ref:zong-fa-zhi,Save/Persistence,primary,1,Mostly Verified
+ref:zong-fa-zhi,UI,secondary,1,Mostly Verified
