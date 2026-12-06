@@ -1,44 +1,28 @@
 # WBKB — AI 阅读与使用指南
 
-> 当用户提供本仓库链接并要求辅助 WorldBox MOD 开发时，按本指南检索公开知识。通过 GitHub 即可阅读，无需安装 WBKB、本地 MCP、SQLite、Python 或下载 WorldBox 源码。
+> 通过 GitHub 检索即可开始。需要精确核对原版源码时，再用已有的本地索引或目标项目证据。
 
-## 目标
+## 按问题选择入口
 
-利用已有的系统知识、已验证的实现模式及参考 MOD 研究，减少重复逆向和 API 调查。
+| 问题 | 目录和查法 |
+| --- | --- |
+| 查原版 API、数据归属和调用时机 | 从 [Systems catalog](knowledge/systems/catalog.json) 按 `system_id` 或 `core_types` 找条目，打开 `knowledge/systems/<file>`。需要更精确的签名或调用点且有本地索引时，用 `wbkb symbol`、`refs`、`show` 核对。 |
+| 找实现思路、比较同一需求的做法 | 从 [Reference Mods catalog](knowledge/reference-mods/catalog.json) 的 `summary`、`primary_systems`、`secondary_systems` 和 `techniques` 缩小范围。`profile` 是模组概览，`key_files` 包含概览和可达专题。路径都相对于 `knowledge/reference-mods/`。 |
+| 找可直接借用的模块 | 从 [Patterns catalog](knowledge/patterns/catalog.json) 按 `title`、`systems` 和 `status` 找条目，打开 `knowledge/patterns/<file>`。先看前置条件、最小实现和失败边界。 |
 
-## 入口与检索
+自然语言入口见 [知识库索引](knowledge-index.md)。每次先读能回答问题的少量条目，再按证据缺口扩展。
 
-1. 先查看 [knowledge-index.md](knowledge-index.md)，区分系统（Systems）、模块（Patterns）和模组（Reference Mods）。
-2. 从以下目录选择最相关的条目，按需读取文档。
-   - [Systems catalog](knowledge/systems/catalog.json) 用 `systems[].system_id`、`core_types` 定位系统，文档位于 `knowledge/systems/<file>`。
-   - [Patterns catalog](knowledge/patterns/catalog.json) 用 `patterns[].id`、`systems`、`status` 定位可复用实现，文档位于 `knowledge/patterns/<file>`。
-   - [Reference Mods catalog](knowledge/reference-mods/catalog.json) 用 `source_id`、`name`、`primary_systems`、`secondary_systems` 或 `techniques` 找模组。`profile` 是概览路径，`key_files` 包含概览和从该概览可达的机制或版本专题。两种路径均相对于 `knowledge/reference-mods/`。按问题直接打开相关专题，需要确认版本与覆盖范围时再查 `profile`。
-3. 优先打开 1–3 篇相关文档。需要实践示例时优先看 Pattern，需要机制背景时看 System，需要第三方实现证据时看 Reference Mod。
-4. 回答时注明文档路径、适用版本和证据状态，能访问时附 GitHub 链接。`Actor.cs:123` 一类引用是本地源码定位信息，公开文档提供引用对应的结论和证据范围。
-5. 在相应目录找不到条目时，说明 WBKB 当前的覆盖范围或具体待验证项。以有证据的 C# API、类型和方法名称作答。
+## 从需求找到实现思路
 
-例如，从 Reference Mods catalog 选择以下 `source_id`，再在 `key_files` 中选择专题。
+1. 先确定需要解决的机制，例如税源选择、按年去重、继位提交、存档恢复或分帧处理。想知道多个模组怎么处理同一机制时，用模组索引的跨模组对照缩小范围。
+2. 分别说明**实现方向**和**技术取舍**。方向写它解决什么问题。取舍写从哪触发、怎样组织状态、何时提交、失败后怎么处理，以及有哪些性能或兼容成本。`tier` 只描述实现范围，`confidence` 只描述档案的证据覆盖。
+3. 新旧实现都按机制检索。用版本、提交和 `file:line` 交代分析来源。确有新旧差异影响落地时，再明确差异在哪个条件或调用点发生。
+4. 给出接入方案前，回到游戏本体证据核对具体 API、调用时机和数据归属。涉及加载器时查对应 NeoModLoader 证据。需要第三方模组接口时查那份目标源码。
 
-| 想了解的问题 | `source_id` | 专题文件名 |
-| --- | --- | --- |
-| 古典经济学如何采样城市经济、分帧结算与征税？ | `ref:economymod` | `statistics-worker.md`、`tax-and-treasury.md` |
-| 荆冠与剑如何计算贸易、交易城市和征收人头税？ | `ref:crown-of-thorns-and-sword` | `city-trade-and-merger.md`、`fiscal-head-tax.md` |
-| 兵源如何处理征募、发饷和阵型？ | `ref:bingyuan` | `recruitment-and-pay.md`、`formation-and-slots.md` |
-| 宗法制如何决定继位并持久化谱系？ | `ref:zong-fa-zhi` | `succession-and-ledger.md` |
-| 外交大修如何处理贡赋、保护关系和条约？ | `ref:diplomacy-overhaul` | `tribute-and-fiscal-calendar.md`、`vassal-wars-and-treaties.md` |
+例如，设计年度税收可以先比较 `ref:economymod` 的 `loot` 税链与 `ref:crown-of-thorns-and-sword` 的个人 `money` 人头税，再查 `ref:diplomacy-overhaul` 的贡赋和年度账本。选定税源后，回到原版 `BehActorGiveTax`、`CityResources` 和目标项目核对写入位置。模组档案提供设计样本，原版调用事实以对应源码为准。
 
-## 版本、可靠性与兼容
+## 回答与证据
 
-- 系统目录目前标识 WorldBox `0.51.2`。引用其他版本的机制时，注明版本差异是否已验证。
-- Reference Mods 的 `confidence` 表示档案证据覆盖程度。具体机制按专题标注的版本、源码和验证记录判断。区分源码直接确认的行为、联用推断和实机结果。
-- `tier` 描述模组的实现范围。比较技术取舍时，查看具体实现、证据和适用边界。
-- 区分 WorldBox 原版、NeoModLoader API 和第三方模组 API。用户提供目标项目代码时，优先核对当前项目的依赖、方法签名和调用时机。
-- 客户端无法打开 GitHub 时，说明访问限制，并请用户提供相关 Markdown 文件。
-
-## 输出建议
-
-回答尽量包含可确认的实现方式、关键 API 或调用路径、适用版本、证据位置，以及仍须在实际游戏中验证的部分。
-
-## 维护说明
-
-源码提取、SQLite、测试与研究工具用于本地维护。规则见 [AGENTS.md](AGENTS.md)。
+- 写清需求、采用的实现思路、关键取舍和落地前需要核对的 API。列出支撑结论的文档或 stable ID。
+- 分开标注代码直接确认的行为、据此推断的联用结果，以及实际运行结果。`Actor.cs:123` 一类引用可用于定位本地源码，公开文档记录的是该证据支持的结论。
+- 找不到证据时，指出具体待查的类、调用点或运行场景。客户端无法读取 GitHub 时，请用户提供相关 Markdown 或源码片段。

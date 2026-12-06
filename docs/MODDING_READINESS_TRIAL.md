@@ -2,7 +2,7 @@
 
 - 基线：WBKB v0.17.0（worldbox-0.51.2-51d275f0168b + neomodloader-02266fe8185d）
 - 日期：2026-09-08
-- 方法：模拟 coding agent 视角,严格按固定消费顺序(知识库索引 → 源代码索引 → system doc → pattern → reference mod → wbkb targeted verification),禁止从源码扫描开始
+- 方法：本次历史试验模拟 coding agent 按「知识库索引 → 源代码索引 → system doc → pattern → reference mod → `wbkb` 定位验证」的固定路线完成任务。
 - 结论先行:**6/6 PASS,0 PARTIAL,0 FAIL**。全部 6 个 scenario 的答案均可由现有知识库直接给出,wbkb 仅用于签名级 confirmation,无大范围源码阅读。
 
 ---

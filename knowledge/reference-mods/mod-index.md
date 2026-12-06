@@ -6,7 +6,7 @@ aliases:
 
 # 模组索引（Reference Mods Index）
 
-Reference Mod 的导航根。机器可读权威目录是 [catalog.json](catalog.json) / [system-matrix.csv](system-matrix.csv)；profile 一律 evidence-backed（`file:line` 证据，mod 原目录只读），每个 profile 含 Unique Methods 段（机制级方法清单）。跨 mod 对比见 [CROSS_MOD_SUMMARY.md](CROSS_MOD_SUMMARY.md)。
+从开发需求找到模组代码思路。按系统找功能方向，按做法找技术参考。要比较财政、共享 Patch、存档和性能方案，读 [CROSS_MOD_SUMMARY.md](CROSS_MOD_SUMMARY.md)。机器可读目录见 [catalog.json](catalog.json) 和 [system-matrix.csv](system-matrix.csv)。
 
 ## By System（primary）
 
@@ -58,15 +58,6 @@ Reference Mod 的导航根。机器可读权威目录是 [catalog.json](catalog.
 - **异频世界历史采样**：[Chronicle](mods/chronicle.md)
 - **研究状态与建筑许可**：[文明科技](mods/civilization-tech.md)
 
-## By Tier
-
-- **A（18，多系统或核心玩法实现）**：[guigu-cultivation](mods/guigu-cultivation.md), [powerbox](mods/powerbox.md), [xavii-nation-types](mods/xavii-nation-types.md), [xuanjian-xianzu](mods/xuanjian-xianzu.md), [actorhistory](mods/actorhistory.md), [xuanmen-daojie](mods/xuanmen-daojie.md), [thefantasyworld](mods/thefantasyworld.md), [shtoolkit](mods/shtoolkit.md), [chinesename](mods/chinesename.md), [biology](mods/biology.md), [fanren-xiuxianzhuan](mods/fanren-xiuxianzhuan.md), [ancient-warfare-3](mods/ancient-warfare-3.md), [文明特质拓展](mods/civilization-trait-expansion.md), [古典经济学](mods/economymod.md), [外交大修](mods/diplomacy-overhaul.md), [宗法制](mods/zong-fa-zhi.md), [荆冠与剑](mods/crown-of-thorns-and-sword.md), [亚种拓展](mods/subspecies-expansion.md)
-- **B（14，集中于单个方向或工具集）**：[sandbox](mods/sandbox.md), [optime](mods/optime.md), [incensefiredway](mods/incensefiredway.md), [familytree](mods/familytree.md), [buzzoff](mods/buzzoff.md), [mapdeal](mods/mapdeal.md), [creepmobboost](mods/creepmobboost.md), [worldresilience](mods/worldresilience.md), [boatrebalancebox](mods/boatrebalancebox.md), [funboost](mods/funboost.md), [zhutian-shenzuo](mods/zhutian-shenzuo.md), [兵源](mods/bingyuan.md), [Chronicle](mods/chronicle.md), [文明科技](mods/civilization-tech.md)
-- **C（4，微型或本地化）**：[nerffiredamage](mods/nerffiredamage.md), [unlock-all](mods/unlock-all.md), [hanhai-unlock-all](mods/hanhai-unlock-all.md), [simple-chinese-localization](mods/simple-chinese-localization.md)
-
-注：unlock-all 与 worldresilience 的本地源码目录已移除（2026-09-27 discover），profile 证据基于移除前的源码阅读，知识保留。
-
 ## Tree Metadata
 
-- [README_reference-mods.md](README_reference-mods.md) — 目录说明、Evidence Status 约定与 Unique Methods 筛选口径
-- [CROSS_MOD_SUMMARY.md](CROSS_MOD_SUMMARY.md) — 按财政来源、共享操作、存档恢复和性能成本查对照
+- [README_reference-mods.md](README_reference-mods.md) — 目录字段、证据状态、实现范围与维护规则

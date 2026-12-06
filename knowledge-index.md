@@ -6,24 +6,23 @@ aliases:
 
 # 知识库索引（WBKB Index）
 
-知识导航入口（forest 结构）：本页是唯一根节点，链接只存在于「索引 → 叶子」方向；跨树关联一律使用稳定 id（`pattern_id` / `ref:<mod-id>` / system 文件路径），不建立叶子间链接。森林允许递归分枝，叶子可在膨胀后提升为分支节点。
+WBKB 的三棵知识树供 AI 按开发问题选用。各入口负责各自的证据和导航。
 
 ## Knowledge Trees
 
-| 树 | 根 | 回答的问题 |
+| 树 | 入口 | 回答的问题 |
 | --- | --- | --- |
-| 源代码 | [knowledge/systems/system-index.md](knowledge/systems/system-index.md) | WorldBox 有哪些系统、核心类型与数据模型是什么（10 个 S 级 verified） |
-| 模块 | [knowledge/patterns/module-index.md](knowledge/patterns/module-index.md) | 以后开发 Mod 时有什么可以直接拿来用（21 个 Verified+ 模块） |
-| 模组 | [knowledge/reference-mods/mod-index.md](knowledge/reference-mods/mod-index.md) | 该看哪个 mod 的哪个实现（证据化 profile，均含 Unique Methods 段） |
+| 源代码 | [源代码索引](knowledge/systems/system-index.md) | 原版 API 在哪里，调用链、生命周期和数据归属是什么？ |
+| 模组 | [模组索引](knowledge/reference-mods/mod-index.md) | 类似需求有哪些代码实现，技术取舍在哪里？ |
+| 模块 | [模块索引](knowledge/patterns/module-index.md) | 哪些做法已经提炼成可复用模块，接入时有哪些前提？ |
 
-消费顺序建议：源代码（理解机制）→ 模块（取可复用实现）→ 模组（对照实现）。
+先按问题选入口。设计实现时可以先比较模组思路，再查原版 API 和可复用模块。确认原版行为时直接查源代码索引。
 
 ## Repo & Tooling
 
 - [knowledge-organization-rules.md](knowledge-organization-rules.md) — Obsidian 知识组织 authoritative 规则（总索引权威 / Recursive Forest / Link Rules / 独立 md 判定）
-- [README.md](README.md) — WBKB 项目概览与公开知识入口
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 分层架构与数据流
-- [docs/REFERENCE_MOD_RESEARCH_R2.md](docs/REFERENCE_MOD_RESEARCH_R2.md) — R2 参考模组研究批次追踪（Biology B2 / Cultiway C0–C5 / Economy 队列与状态）
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 本地代码索引、公开知识库及数据流
+- [docs/REFERENCE_MOD_RESEARCH_R2.md](docs/REFERENCE_MOD_RESEARCH_R2.md) — R2 批次调查记录
 - [schemas/wbkb-schema-v1.md](schemas/wbkb-schema-v1.md) / [schemas/wbkb-schema-v2.md](schemas/wbkb-schema-v2.md) — structured data schema
 - [AGENTS.md](AGENTS.md) — 仓库协作规则
 
@@ -32,4 +31,4 @@ aliases:
 - 模块（Pattern）：`pattern_id` 即模块稳定 ID（如 `register-godpower`；机器可读目录 `knowledge/patterns/catalog.json`）
 - Mod：`ref:<mod-id>`（机器可读目录 `knowledge/reference-mods/catalog.json`）
 - System：system_id + 文件路径（如 `economy/jobs.md`；机器可读目录 `knowledge/systems/catalog.json`）
-- 源码证据：`relative_path:line`（经 `wbkb search/symbol/refs/show` 查询）
+- 源码证据：`relative_path:line`。原版和加载器可通过本地 `wbkb` 查询，参考模组的行号对应各档案注明的证据来源。

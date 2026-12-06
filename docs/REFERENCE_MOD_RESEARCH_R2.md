@@ -5,9 +5,9 @@ Batch R2-0（inventory，无机制研究）。产出日期：2026-09-08。
 
 2026-12-03 补充：R2-E 的源码缺口已解除。`ref:economymod` 归档了本机 `2.3.5` 源码及 `1.2.1fix` DLL 的 ILSpy 证据。本页的条数、路径和 blocked 字样保留 R2-0 当时的调查状态。
 
-## Current Baseline
+## 批次基线
 
-当前正式 21 mods（`knowledge/reference-mods/catalog.json`，Tier A9/B8/C4）。
+R2-0 开始时正式收录 21 个模组（Tier A9/B8/C4）。当前目录以 `knowledge/reference-mods/catalog.json` 为准。
 覆盖缺口（见 CROSS_MOD_SUMMARY）：Economy/Resources(0)、Jobs/Professions(0)、Culture/Religion 创建(浅)、Boats(0)、Books/Items/Crafting(几乎空白)、性能(仅 optime)。
 
 ## New / Changed Sources

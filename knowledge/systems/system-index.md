@@ -6,7 +6,7 @@ aliases:
 
 # 源代码索引（Systems Index）
 
-WorldBox 系统 map 的导航根。机器可读权威目录是 [catalog.json](catalog.json)（17 个 system：10 verified + 7 planned/partial）；每个 verified 系统文档覆盖 core types / data model / lifecycle / registration / runtime access / cross-system relationships / modding extension points / evidence / known gaps，基线 worldbox-0.51.2-51d275f0168b。
+查 WorldBox 本体的类型、调用链、数据归属和扩展点。用 [catalog.json](catalog.json) 的 `system_id` 或 `core_types` 找系统文档。原版证据基线为 `worldbox-0.51.2-51d275f0168b`。需要精确的 member 签名和引用位置时，用本地 `wbkb` 查询对应快照。
 
 ## Entity
 

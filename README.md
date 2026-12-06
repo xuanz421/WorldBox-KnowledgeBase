@@ -1,46 +1,26 @@
 # WorldBox Knowledge Base (WBKB)
 
-**面向 WorldBox MOD 开发者的公开知识库。** 收录 WorldBox 系统机制、经过验证的模组开发模式，以及参考模组的实现研究。
+WBKB 是供 AI 辅助开发 WorldBox 模组的公开知识库。它把原版代码事实、参考模组的实现思路和可复用模块分开组织。能读取 GitHub 的 AI 可以直接使用仓库链接。
 
-**无需安装 WBKB、下载游戏源码、启动服务或配置 MCP。** 将本仓库链接提供给能够访问 GitHub 内容的 AI，即可让它按需读取知识文档，辅助 MOD 开发。
+| 开发问题 | 入口 |
+| --- | --- |
+| 原版有什么 API，调用顺序和数据流是什么？ | [源代码索引](knowledge/systems/system-index.md) |
+| 其他模组怎么实现类似功能，有哪些技术取舍？ | [模组索引](knowledge/reference-mods/mod-index.md) |
+| 有哪些做法可以接入我的模组？ | [模块索引](knowledge/patterns/module-index.md) |
 
-> AI 使用入口：[AI-GUIDE.md](AI-GUIDE.md) · 知识导航：[knowledge-index.md](knowledge-index.md)
-
-## 给 AI 使用（复制即可）
+## 给 AI 使用
 
 ```text
-开发 WorldBox MOD 时，请参考这个知识库：
+请用 WBKB 辅助我开发 WorldBox 模组：
 https://github.com/xuanz421/WorldBox-KnowledgeBase
 
-先阅读 README.md 和 AI-GUIDE.md，再通过 knowledge-index.md 和 knowledge/ 下的三个 catalog.json 定位相关文档。
-按需读取文档，优先使用已验证证据；保留真实的 C# API/类型/方法名，并注明知识条目与证据等级。
-不要假设仓库包含完整游戏源码或本地数据库；未收录、未验证的内容明确说明，不要编造 API。
+先读 AI-GUIDE.md，再按我的问题选择源代码、模组或模块索引。
+查模组时，按机制比较实现思路与技术取舍。落地时，回到原版代码证据核对 API 和调用时机。
+给出相关文档和证据位置，标出需要核对的行为。
 ```
 
-**使用前提**：AI 必须具备 GitHub 网页读取、仓库文件读取或联网浏览能力。仅在聊天框粘贴链接并不保证所有 AI 都能访问仓库；若客户端无法访问，可手动提供相关 Markdown 文件。
+[AI 阅读指南](AI-GUIDE.md) · [知识库总入口](knowledge-index.md)
 
-## 查找知识
+## 本地维护
 
-| 想解决的问题 | 从这里开始 |
-| --- | --- |
-| WorldBox 系统如何运作、核心类型有哪些 | [系统索引](knowledge/systems/system-index.md) · [系统目录 JSON](knowledge/systems/catalog.json) |
-| 某类 MOD 功能如何实现 | [模块索引](knowledge/patterns/module-index.md) · [模式目录 JSON](knowledge/patterns/catalog.json) |
-| 其他模组如何实现某功能 | [参考模组索引](knowledge/reference-mods/mod-index.md) · [模组目录 JSON](knowledge/reference-mods/catalog.json) |
-
-阅读顺序：**定位具体问题 → 查对应目录 → 读相关文档 → 检查状态和证据 → 仅在必要时扩大检索**。不要一开始读取整个仓库。
-
-## 版本与证据
-
-系统目录标记 WorldBox **0.51.2**；其他条目以各自文档标注的来源和状态为准。仓库中验证过的模式不保证在其他游戏版本中兼容。
-
-- `Strong Verified` / `Verified`：有较强或直接证据，但仍须留意适用版本。
-- `Mostly Verified` / `Partial`：存在尚未完整验证的部分。
-- `Inferred` / `Planned`：推断或计划，不应当作已实现的游戏 API。
-
-源码路径和行号属于**证据定位信息**，不表示 GitHub 上公开了完整反编译源码。
-
-## 开发者与维护者（可选）
-
-已有的本地源代码提取、SQLite 索引、CLI 和研究工具仍保留在 [tools/](tools/)；它们用于持续构建与验证知识，**不是普通使用者的前置条件**。
-
-维护规则见 [AGENTS.md](AGENTS.md) 和 [knowledge-organization-rules.md](knowledge-organization-rules.md)。原始 DLL、完整反编译快照与生成数据库不发布到此仓库。
+公开阅读只需能访问 GitHub。维护者可以在本地提取 WorldBox `Assembly-CSharp` 和 NeoModLoader 的源码快照、建立 SQLite 代码索引，并核对知识条目的证据。仓库发布整理后的知识和工具。原始程序集、完整反编译快照和生成数据库保存在本地。 [架构与数据流](docs/ARCHITECTURE.md) · [维护规则与命令](AGENTS.md)

@@ -1,8 +1,8 @@
 # AGENTS.md — WBKB Repository Rules
 
-## 公共 AI 使用入口（优先级）
+## Public AI Entry Point
 
-当其他开发者仅提供仓库 URL 时，使用公开的 `README.md` → `AI-GUIDE.md` → `knowledge-index.md` 和三棵知识树；**不得要求用户先安装 Python、SQLite、MCP 或下载源码**。本文件其余的源码索引命令、环境配置和验证器仅面向本地维护与深入验证。公开内容不能验证的 API 必须注明不确定性；不能因为本地索引不可用而忽略仓库已有 Markdown 知识。
+使用仓库链接辅助开发时，先查 `README.md`、`AI-GUIDE.md` 和 `knowledge-index.md`。公开阅读只要求能访问仓库文档。源码提取、SQLite、Python 和游戏安装用于维护者的本地取证流程。
 
 ## Language
 
@@ -28,12 +28,11 @@ WBKB 的核心目标是：
 
 > 将昂贵的一次性代码调查转换成可持续复用、可自动重建、可快速查询的结构化知识。
 
-回答 WorldBox/NML modding 问题前，先查已有知识，而不是从头调查（人类导航入口：根 `knowledge-index.md`，forest 结构——链接只从索引指向叶子，跨树引用使用稳定 id 而非链接）：
+回答 WorldBox modding 问题前，按问题选知识入口。
 
-* `knowledge/patterns/catalog.json` — 21 个验证过的可复用模块（`pattern_id` 即模块稳定 ID；导航根 `knowledge/patterns/module-index.md`，节点显示名「模块索引」）
-* `knowledge/reference-mods/catalog.json` — reference mod 的证据化 profile（导航见 `knowledge/reference-mods/mod-index.md`）
-* `knowledge/systems/catalog.json` — WorldBox 系统 map（core types → `file` 入口；导航见 `knowledge/systems/system-index.md`）
-* `wbkb` 索引（见下）— 反编译源码的结构化查询
+* 原版 API 和调用链查 `knowledge/systems/catalog.json`，需要精确证据时用本地 `wbkb` 查 WorldBox 或 NeoModLoader 快照。
+* 模组实现方向与技术取舍查 `knowledge/reference-mods/catalog.json`。按机制检索，新旧实现的版本和行号用于证据溯源。
+* 可复用实现查 `knowledge/patterns/catalog.json`。`pattern_id` 是模块稳定 ID。
 
 ## Commands
 
@@ -44,13 +43,13 @@ dotnet tool restore                                  # ilspycmd，版本钉在 .
 pip install -r tools/wbkb/requirements.txt
 ```
 
-验证（改代码或 knowledge/ 后必跑；无 CI，这些命令是唯一门禁）：
+修改代码或 `knowledge/` 后，从 repo root 运行以下验证。RAG 测试使用 fake embedding backend。
 
 ```powershell
-cd tools/wbkb; python -m pytest tests -q             # 116 tests，~30s；RAG 测试用 fake embedding backend，无需下载模型
-python -m pytest tests/test_core.py -q               # 单文件
-python -m pytest "tests/test_core.py::HashTests::test_name" -q   # 单测（unittest 风格 node id）
-python tools/validate_patterns.py                    # 失败 exit 1 + FAILED 列表
+Push-Location tools/wbkb
+python -m pytest tests -q
+Pop-Location
+python tools/validate_patterns.py
 python tools/validate_reference_mod_catalog.py
 ```
 
@@ -88,20 +87,13 @@ python -m wbkb semantic "query"                      # 需先 vector build
 validators 硬编码期望条数并校验结构；增删条目必须同步多处：
 
 * patterns：`catalog.json` + `<category>/<id>.md`，文件必须含固定 section 集（`# Pattern:` / `## Status` / `## Goal` / … 完整列表见 `tools/validate_patterns.py`）且正文引用 `.cs:行号` 证据；不在 catalog 的散落 `.md` 会被拒。
-* reference-mods：`catalog.json` / `catalog.csv` / `system-matrix.csv` / `mods/<mod-id>.md` 四处 id 与条数必须一致；catalog 的 `primary_systems` 必须等于 matrix 中该 mod 的 role=primary 系统集合。`key_files` 由 profile 的下行链接生成。
+* reference-mods：`catalog.json` / `catalog.csv` / `system-matrix.csv` / `mods/<mod-id>.md` 的 ID 与条数必须一致。`primary_systems` 必须等于 matrix 的 role=primary 系统集合。`key_files` 由 profile 的下行链接生成。
 
 ## Source Reliability
 
-知识来源优先级（从高到低）：
-
-1. WorldBox actual code / Assembly-CSharp
-2. NeoModLoader actual code
-3. Reference mods actual code
-4. Generated indexes
-5. Verified knowledge documentation
-6. Inference
-
-不得凭记忆猜 WorldBox API。回答 API 问题优先用 `wbkb search / symbol / refs / show` 查索引。
+- 原版行为以 WorldBox 源码或 `Assembly-CSharp` 为准。加载器行为以 NeoModLoader 代码为准。`wbkb search / symbol / refs / show` 用来定位这些代码证据。
+- 模组实现以对应模组的实际代码为准，证据版本只定位那份实现。
+- 无法取得对应代码时，使用现有证据文档，明确索引解析边界和推断范围。把实机结果与静态结论分开记录。
 
 ## Evidence Status
 
