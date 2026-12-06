@@ -7,7 +7,7 @@ aliases:
 
 # 模块索引（Module Index）
 
-从 WorldBox 源代码与参考模组中整理、验证、抽象出来的**可复用代码模块**库——回答："以后开发 Mod 时，有什么可以直接拿来用？"所有条目 ≥ Verified；Inferred 不进入本索引（见 DEFERRED_CANDIDATES.md）。机器可读目录 [catalog.json](catalog.json)，`pattern_id` 即模块稳定 ID。
+供 AI 查找可以借用的实现模块。按目标选条目，再看前置条件、最小接入和失败边界。[catalog.json](catalog.json) 提供机器可读入口，`pattern_id` 用于定位模块。当前收录条目的证据状态为 `Strong Verified` 或 `Verified`。
 
 ## By 应用方向
 

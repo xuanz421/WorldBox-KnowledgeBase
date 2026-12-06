@@ -1,198 +1,57 @@
-# WBKB Architecture — v0 Baseline
+# WBKB Architecture
 
-这是 v0 baseline 架构，只定义方向和目录职责，不过度设计。
+WBKB 为 AI 开发 WorldBox 模组提供公开知识，并用本地工具核对代码事实。公开文档与本地工具通过 stable ID 和相对源码位置关联。
 
-## Planned Layered Structure
-
-```text
-External Sources
-      ↓
-Ingestion / Extraction
-      ↓
-Structured Index / Database
-      ↓
-Knowledge / Retrieval
-      ↓
-Humans + Coding Agents
-```
-
-* **External Sources** — WorldBox assemblies / Assembly-CSharp, NeoModLoader, reference mods。一律 read-only。
-* **Ingestion / Extraction** — 从外部来源提取 symbols、strings、references、Harmony patches 等结构化数据。
-* **Structured Index / Database** — SQLite 等可快速查询的索引层（具体 schema 属于后续任务）。
-* **Knowledge / Retrieval** — 面向人类与 coding agents 的检索入口：structured code search、API usage lookup、pattern lookup、version diff。
-* **Humans + Coding Agents** — 最终消费者（Codex / ZCode / 其他 agent，以及人类）。
-
-## Discovery Layer (v0.2)
+## 知识与数据流
 
 ```text
-External Sources (read-only)
-      ↓
-Discovery  (tools/wbkb — python -m wbkb discover)
-      ↓
-Local Source Registry  (data/cache/source-registry.local.json — 不进 Git，含绝对路径)
-      ↓
-Committed Source Manifest  (manifests/source-registry.json — 进 Git，仅身份信息)
+WorldBox Assembly-CSharp ──→ 本地源码快照 ──→ SQLite 代码索引 ──→ 源代码索引
+NeoModLoader assemblies ───→ 本地源码快照 ──→ SQLite 代码索引（加载器证据）
+Reference Mods ────────────→ 针对机制阅读源码 ────────────────→ 模组索引
+原版行为与模组实现证据 ─────→ 提炼接入条件和可复用做法 ────────→ 模块索引
 ```
 
-* `config/wbkb.local.json`（不进 Git）记录本机源位置；`config/wbkb.example.json`（进 Git）是 schema 模板。发现优先级：explicit override → local config → `WBKB_WORLDBOX_ROOT` 环境变量 → Steam library 探测 →（交互式）用户输入。**WBKB must never inspect or depend on consumer mod projects for source discovery.**
-* **Committed manifest = source identity**（hash、版本、稳定 ID：`worldbox` / `worldbox-publicized` / `neomodloader` / `ref:<name>`）；**Local registry = source location**（绝对路径、时间戳）。二者严格分离，manifest 不得包含本机绝对路径。
-* External sources 严格 read-only；重复运行 discover 输出每个源的 `UNCHANGED / CHANGED / NEW / MISSING`，内容未变时不重写文件。
-* `python -m wbkb doctor` 提供简短健康检查（optional source 缺失不算致命）。
+- **源代码索引**（`knowledge/systems/`）整理 WorldBox 本体的系统、类型、调用链、数据归属和生命周期。SQLite 提供更细粒度的原版代码查询，也可以按独立来源查询 NeoModLoader。
+- **模组索引**（`knowledge/reference-mods/`）整理模组如何实现某个机制、工程上的取舍和失败边界。`catalog.json` 指向概览和专题。具体证据保留在对应档案，目录可按机制和技术检索。
+- **模块索引**（`knowledge/patterns/`）整理可复用的做法和接入条件，通过 `pattern_id` 查找。引用原版和模组证据时使用对应路径或 stable ID。
 
-## WorldBox Extraction Layer (v0.3)
+SQLite 的索引对象是 WorldBox 和已提取的 NeoModLoader 快照。模组目录由档案和人工分析生成。扫描参考模组只用于发现来源，模组源码保持在外部只读目录。
 
-```text
-Source Registry
-      ↓
-WorldBox Extraction  (tools/wbkb — python -m wbkb extract worldbox)
-      ↓
-Generated Raw Source Snapshot  (data/generated/worldbox/snapshots/, 不进 Git)
-      ↓
-Future Structured Index  (Z3)
-```
+## 本地源码发现与提取
 
-* raw source = **generated evidence**：反编译产物，非原始 WorldBox 源码，不手工维护。
-* snapshot 以 `game_version + assembly_sha256` 为 key（如 `worldbox-0.51.2-51d275f0168b`）；extraction identity 还包含 extractor 与 extractor_version——同一 assembly、不同 extractor 版本视为不同 extraction configuration。
-* extractor = `ilspycmd`（local .NET tool，版本固定于 `.config/dotnet-tools.json`，`dotnet tool restore` 可复原）。
-* 幂等：相同 assembly + extractor → `UNCHANGED`，跳过重新反编译；`--force` 才允许重建。临时目录验证通过后才原子替换 snapshot。
-* 完整反编译源码只留在本地：`data/generated/*` 不进 Git，也不上传。
+| 步骤 | 输入与输出 |
+| --- | --- |
+| `wbkb discover` | 根据显式配置、本机配置、`WBKB_WORLDBOX_ROOT`、Steam 探测或交互输入定位来源。`config/wbkb.local.json` 和 `data/cache/source-registry.local.json` 保留本机路径，`manifests/source-registry.json` 记录可移植来源身份。 |
+| `wbkb extract worldbox` | 用固定版本的 `ilspycmd` 提取 `Assembly-CSharp`，将通过校验的快照写入 `data/generated/worldbox/snapshots/`。快照 ID 由游戏版本和程序集 hash 决定，提取状态同时核对 extractor 版本。 |
+| `wbkb extract neomodloader` | 从 registry 中登记的 NeoModLoader 核心 assemblies 提取独立快照，依赖程序集作为 external 引用处理。 |
+| `wbkb doctor` | 检查来源配置、快照和本地索引状态。 |
 
-## Reference Graph Layer (v0.5)
+外部游戏、加载器和参考模组目录保持只读。源码发现只使用配置和发现流程所记录的来源。完整反编译快照可从已登记的程序集重建，保存在本地。
 
-```text
-Raw Source
-   ↓
-Declaration Index  (schema v1 layer)
-   ↓
-Symbol Resolution  (tools/wbkb/resolver.py — 继承链 + 作用域 + overload 仲裁)
-   ↓
-Reference Graph  (symbol_references / method_calls / type_references, schema v2)
-   ↓
-Query Layer  (refs | callers | callees | derived | overrides | show, 支持 --json)
-```
+## SQLite 代码索引
 
-> WBKB reference resolution is best-effort static analysis and explicitly
-> preserves unresolved/ambiguous edges rather than guessing.
+`wbkb index all` 构建 `data/generated/index/wbkb.db`。它用 tree-sitter 解析 C#，先建立声明索引，再解析类型引用、符号引用、调用边和继承关系。`sources` 表保留各快照的独立身份。统一重建会纳入可用的已提取来源。
 
-* 两遍构建：Pass 1 声明 → Pass 2 引用（局部作用域推导：参数/局部/`var new`/cast/as/链式访问/隐式 this）。
-* resolution status 四态：resolved / ambiguous / unresolved / external，precision 优先于 recall。
-* virtual/interface 调用按 compile-time 目标链接；`derived`/`overrides` 经 inheritance graph 独立查询。
-* 幂等 identity = source snapshot + schema version + indexer version + resolver version。
+- 声明层保存类型、方法、字段、属性、字符串、源码位置等事实。引用层通过继承、作用域、参数和 overload 信息解析目标。
+- 引用状态保留 `resolved`、`ambiguous`、`unresolved` 和 `external`。调用边按编译期目标记录，运行时派发的候选实现经继承查询分析。
+- `search`、`symbol`、`string` 查声明和文本。`refs`、`callers`、`callees`、`derived`、`overrides` 查关系。`show` 读取快照内的 `relative_path:line`。多数查询支持 `--json`。
+- 无输入变化时可复用提取和索引结果。索引身份考虑源快照、schema、indexer 和 resolver 版本。解析失败保留文件状态，超过阈值会拒绝发布数据库。
 
-## Structured Index Layer (v0.4)
+## 公开知识检索
 
-```text
-External Sources
-       ↓
-Discovery / Registry
-       ↓
-Extraction
-       ↓
-Raw Source Snapshot
-       ↓
-Structured Index  (tools/wbkb — python -m wbkb index worldbox, tree-sitter C# parser)
-       ↓
-SQLite  (data/generated/index/wbkb.db, schema v1, 不进 Git)
-       ↓
-Search / Symbol / Show  (wbkb search | symbol | string | show | stats)
-```
+GitHub 发布 `knowledge/` 内的 Markdown 和 catalog。AI 按问题选择入口，再打开相关文档。`file:line` 说明本地证据位置，第三方模组档案中的版本或提交标识所读实现。原版 API 按目标游戏的来源核对。
 
-* raw source = **generated evidence**；index = **structured retrieval layer**——只存原始事实、source location、symbol identity、relationships、searchable text，不存 LLM 摘要。
-* 索引以 source snapshot 为 key（assembly sha + extractor 版本），数据库 meta 自描述对应关系；重复运行 `index worldbox` 在输入未变时返回 UNCHANGED。
-* 解析 best-effort：单文件 parse failure 记录 parse_status（OK/PARTIAL/FAILED）后继续，失败率超阈值才判定 index 无效。
-* 所有查询结果都带 `relative_path:line`（相对 snapshot，无机器路径）；`show` 只能读 snapshot 内文件（path traversal 防护）。
-* deterministic tooling：全程不调用 LLM/外部 API，可无限免费 rebuild。
+维护者可以用 `wbkb vector build` 构建 `data/generated/vector/`，再用 `wbkb semantic` 检索 `knowledge/` 与 `docs/` 的 Markdown。这个可选的文档索引使用 `BAAI/bge-m3` 和本地 Qdrant。SQLite 查代码事实，语义检索帮助找相关文档。
 
-## Directory Responsibilities
+## 目录职责
 
-### `tools/`
+| 目录 | 内容 |
+| --- | --- |
+| `knowledge/` | 源代码、模组和模块三棵知识树 |
+| `tools/` | 源发现、提取、结构化查询、语义检索和目录验证 |
+| `schemas/` | SQLite schema 和字段语义 |
+| `manifests/` | 来源版本、hash 和 stable ID |
+| `config/` | 本机配置及可提交的配置模板 |
+| `data/raw/`、`data/generated/`、`data/cache/` | 本地原始输入、生成产物和缓存，Git 只保留必要的目录占位 |
 
-未来放：
-
-* ingestion
-* extraction
-* indexing
-* search
-* diff
-* validation CLI
-
-### `schemas/`
-
-未来放：
-
-* database schema
-* structured data schema
-
-### `data/raw/`
-
-外部输入或本地生成的原始数据。
-
-默认不进入 Git。
-
-### `data/generated/`
-
-自动生成的数据库、index 等。
-
-是否进入 Git 以后根据体积决定。
-
-### `data/cache/`
-
-临时缓存。
-
-不得进入 Git。
-
-### `knowledge/`
-
-经过整理且有证据来源的高层知识：
-
-* systems
-* API notes
-* patterns
-
-### `manifests/`
-
-记录：
-
-* WorldBox version
-* assembly hash
-* NeoModLoader version
-* reference-mod metadata
-* schema version
-
-## Out of Scope for v0
-
-具体 SQLite tables、DLL extraction、WorldBox/NeoModLoader/reference mod 索引流程均属于后续任务（Z1+），现在不做决定。
-
-## Unified Multi-Source Layer (v0.6)
-
-```text
-WorldBox ─────────────┐
-                     │
-NeoModLoader ─────────┼─→ Unified Declaration Index (schema v2, sources 表)
-                     │
-                     └─→ Cross-Source Reference Graph (NML → WorldBox)
-                               ↓
-                         Unified Query Layer ([source] 标识 / --source 过滤 / source:: 限定)
-```
-
-> Sources retain independent identities inside one local database.
-
-* extraction 泛化为 `extract <source_id>`：NML 输入 = registry 登记的核心 assembly 集合（依赖 DLL 保持 external），`source_mode=decompiled`，snapshot id 绑定 commit/assembly hashes。
-* 任何 `index` 命令都做 **complete unified rebuild**（~20s / 33MB），幂等 identity 含全部 source snapshot。
-* 跨源解析 precision-first：current source 优先，worldbox 同名类型绝不自动遮蔽；NML→WorldBox 边以 namespace/using/receiver 证据解析。
-
-## Knowledge Layer (v0.7)
-
-```text
-Raw Facts (WBKB index / raw source)
-   ↓
-Reference Mod Evidence (targeted code reading, file:line)
-   ↓
-Knowledge Profiles (knowledge/reference-mods/mods/*.md, 22 mods)
-   ↓
-Pattern / System Knowledge (pattern-candidates → Z7; system map → Z8)
-```
-
-> Reference Mod profiles are evidence-backed knowledge artifacts, not copies
-> of source projects. 采掘期间 Reference Mods 保持 READ ONLY；基础设施冻结
-> （Z5 不改 parser/resolver/schema），缺口记入 unresolved.jsonl。
+维护命令见 [AGENTS.md](../AGENTS.md)。知识的放置和链接规则见 [knowledge-organization-rules.md](../knowledge-organization-rules.md)。
