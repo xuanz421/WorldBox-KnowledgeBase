@@ -31,14 +31,14 @@ aliases:
 **UI**
 - [ui-button-injection](ui/ui-button-injection.md) — 原生窗口按钮注入（克隆现有按钮）
 - [custom-power-tab](ui/custom-power-tab.md) — 自建神力 tab
-- [native-window-log-integration](ui/native-window-log-integration.md) — 首次窗口生命周期、原版日志行复用、Culture ID 与 pool listener
+- [native-window-log-integration](ui/native-window-log-integration.md) — 窗口生命周期、日志行复用、跨页选择与分帧导出
 
 **生命周期**
 - [world-tick-integration](lifecycle/world-tick-integration.md) — 世界周期/每帧系统驱动（3 条接入路线）
 - [nml-feature-authoring](lifecycle/nml-feature-authoring.md) — NML Feature 工程组织（自动发现）
 
 **存档**
-- [persistent-mod-data](persistence/persistent-mod-data.md) — 模组数据持久化（6 种载体选型）
+- [persistent-mod-data](persistence/persistent-mod-data.md) — 持久化载体选型、世界账本与收藏留存
 - [culture-research-state](persistence/culture-research-state.md) — CultureData 研究状态、冷 cache 设置重算、前置与最低成本
 
 **Kingdom**

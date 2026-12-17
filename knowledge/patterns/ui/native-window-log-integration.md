@@ -35,6 +35,12 @@ UI, Culture, History, Save/Persistence, NML
 8. NewEra 普通发展记录通过 `db.DBInserter.insertLog` 保存；时代晋升仍用原版 `.add()` 提示入口。需要分别验证保存、展示、去重和世界重载。
 9. overlay 用原版 font、单实例 Text，`raycastTarget = false`；编号与节点名称、成品图分离。设置页面重建后测试读取实际新 root，不扫描同帧刚停用但尚未 Destroy 的旧对象。
 
+### 跨页选录和异步导出
+
+新纪元 2.0 的 `Refresh` 合并近期与长期记录并生成筛选结果。`ShowPage` 只绑定当前页的行，每页最多 120 条。选择集合保存事件对象，翻页复用本轮结果。切换年代、分类或标签后清空选择，防止复用行把上一页的勾选带给其他事件。分页限制的是 UI 行数，全量筛选仍随历史条数增长。
+
+导出时在 Unity 主线程读取事件、调用本地化并按批 `Task.Yield()`。后台 `Task.Run` 只处理已经构造的文本和路径，按年份稳定排序，写出 UTF-8 临时文件并在同一目录改名。回到主线程后，核对选择版本和世界身份，再更新提示或写剪贴板。后台已经开始的文件写入可能在窗口关闭后完成。对整批结果排序和拼接仍需要与选录量相关的内存。
+
 ## Reference Implementations
 
 - `consumer:NewEra@fe2d2c88320e8a3d6544b2f5b2f0b3bf88c645ef`: `Source/UI/EraSettingsWindow.cs:35`, `Source/UI/EraDevelopmentLog.cs:16`, `Source/UI/EraDevelopmentLogWindow.cs:21`。
@@ -63,11 +69,16 @@ UI, Culture, History, Save/Persistence, NML
 
 ## Evidence
 
+- `consumer:NewEra2@c64a71e38420b93e94c0c374ac1d3f64f88f7f1f` 相关实现见 `Source/UI/Ne2HistoryLedgerWindow.cs:313`、`:388`、`Source/UI/Ne2HistoryLedgerWindow.Export.cs:107`、`:130`、`:135`、`Source/UI/HistoryExport.cs:57`。
+- OWL 0.51.2 既有本地报告 `ne2-2.4-49bb953fe6924345aa53b6bb343662b1.tsv`，共 9 PASS。`export/select`、`export/copy-filter`、`export/file` 验证跨第 1 和第 3 页选择、切换筛选及 240 条文件回读。剪贴板通过测试接收器核对文本，系统剪贴板和目录打开仍待实测。 可复核入口为 `Scripts/run-ne2-acceptance.ps1 -HistoryExportOnly`。
+
 - NewEra `Source/UI/EraDevelopmentLogWindow.cs:70`, `:98`; `Source/Content/Research/EraDevelopmentHistory.cs:53`, `:60`; `Source/UI/EraNodeRank.cs:31`。
 - 原版 `WindowMetaGeneric.cs:75`, `GameLanguageLibrary.cs:12`；NML `AbstractWindow.cs:22`。
 - 修复前首次入口 `bin/acceptance-67b35b49816a449984e501eb17f0255d.tsv`: 0 PASS / 1 FAIL；修复后 `bin/acceptance-b1783a2a16164f7e867aabb89b9b04a1.tsv`: 97 PASS / 1 INFO / 0 FAIL。
 - 最新设置专项 `bin/acceptance-6a7f20a65eea4826bce6cc21bd6d946c.tsv`: 97 PASS / 1 INFO / 0 FAIL，SHA256 `53F498DACE297C74A092742B8D03C7880538F00A032A9A7E5DF26842BA7AB369`；24 张非空截图与单次真实入口检查。该证据来自既有台账，不是本次新跑。
 
 ## Provenance
+
+2026-12-18 补充新纪元 2.0 的实现证据，源码版本见 `https://github.com/xuanz421/NewEra2/tree/c64a71e38420b93e94c0c374ac1d3f64f88f7f1f`。
 
 2026-10-10 从 NewEra 1.0 收尾经验提炼；consumer 源码版本与仓库为上述 commit / `https://github.com/xuanz421/NewEra`。NML 和 WorldBox 证据来自 WBKB 本地版本化 snapshot；不复制 UI 资产或游戏源码入 Git。

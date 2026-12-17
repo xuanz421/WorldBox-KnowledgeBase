@@ -41,6 +41,17 @@ Save/Persistence
 
 关键配套：世界键（"wd-{life_dna}-{Guid}" 存 custom_data）做跨存档隔离；换世界检测用 seed/life_dna 指纹自动重置（xuanjian/xuanmen）。
 
+### 单份事件如何支持近期、永久与收藏三种查询
+
+新纪元 2.0 把近期账本和长期档案分成 `MapStats.custom_data` 的两个 JSON 字段。`SavedMap.create` 的 Harmony Prefix 调用 `SaveLedger`。账本按 `Revision` 判断变化，档案按 `Dirty` 判断变化。未变时可省掉对应字段的 JSON 重建。长期记录增加后，档案发生变化时仍需序列化整份档案。
+
+1. `AddEntry` 写入事件当时的 `ArchiveGeneration`。近期账本超过预算时，`TrimLedger` 优先淘汰最早的非在任记录。在任者过多时允许暂时超出预算。
+2. 淘汰时只要 `IsMilestone` 成立或仍有档案覆盖该事件，`Retain` 就把这条记录转入长期列表一次。多个对象按 ID 共用它。世界大事即使在收藏名单为空时也需要写盘。
+3. 取消收藏使 `Generation` 递增并记录 `PausedAt`。同年先后两件事分别落在分界两侧，`ArchiveGeneration < PausedAt` 使取消前仍在近期列表的普通记录日后也能留存。旧档缺字段时默认值为零，已有收藏继续跟踪。
+4. 重新收藏会重新纳入仍可查到的事件。`DeleteArchive` 清理失去最后一个引用的普通旧记录。其他对象引用、世界大事和近期记录有独立的保留条件。
+
+迁移这套做法时要区分查阅范围与模拟输入。收藏由玩家控制，依赖长期留存的治理或科研判定会随个人收藏变化。实测长局成本时应分别查看长期条数、变更保存耗时和读取耗时。
+
 ## Reference Implementations
 
 Primary:
@@ -59,6 +70,9 @@ Primary:
 
 ## Evidence
 
+- `consumer:NewEra2@c64a71e38420b93e94c0c374ac1d3f64f88f7f1f` 相关实现见 `Source/Patch/PatchOfficeHistory.cs:11`、`Source/History/OfficeTerms.cs:39`、`:71`、`:82`、`Source/History/Ne2HistorySystem.cs:362`、`Source/History/HistoryArchive.cs:75`、`:88`、`:107`、`:128`、`:171`。
+- OWL 0.51.2 既有本地报告 `ne2-2.4-49bb953fe6924345aa53b6bb343662b1.tsv`，共 9 PASS。`history/unfavorite` 和 `history/permanent` 验证同年分界、两轮淘汰、显式删除和世界字段重读。灭国记录通过测试注入，完整退出再读档及长期性能仍待验证。 可复核入口为 `Scripts/run-ne2-acceptance.ps1 -HistoryExportOnly`。
+
 - ref:guigu-cultivation Code/Core/ReincarnationPersistence.cs:82-106
 - ref:shtoolkit Code/sh_toolkit_main.cs:73-75,120-145
 - ref:actorhistory code/ActorHistoryStorage.cs:46,156-202,276-294
@@ -67,5 +81,7 @@ Primary:
 - consumer:NewEra@fe2d2c88320e8a3d6544b2f5b2f0b3bf88c645ef `Source/Core/CultureExtend.cs:49`, `:94`; `Source/Content/EraSettings.cs:35`（2026-10-10 授权经验输入，不进入 source discovery）。
 
 ## Provenance
+
+2026-12-18 补充新纪元 2.0 的实现证据，源码版本见 `https://github.com/xuanz421/NewEra2/tree/c64a71e38420b93e94c0c374ac1d3f64f88f7f1f`。
 
 Derived from: ref:guigu-cultivation, ref:shtoolkit, ref:actorhistory, ref:xuanmen-daojie, ref:xuanjian-xianzu；2026-10-10 补充 consumer:NewEra 的 per-culture 载体与冷 cache 重算证据。
